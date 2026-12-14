@@ -1,0 +1,6 @@
+{
+  "name": "Passmark",
+  "description": "Multi-tenant loyalty card platform for small businesses. Customers save stamp, points, tier, prepaid, membership, multipass, and coupon cards to Apple Wallet and Google Wallet, and staff scan at checkout.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

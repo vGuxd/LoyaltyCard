@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pm-black: #0B0B0B;
+    --pm-charcoal: #151011;
+    --pm-red: #8E1B24;
+    --pm-red-deep: #6B1118;
+    --pm-red-bright: #B8232E;
+    --pm-ivory: #FAF4F2;
+    --pm-rose-muted: #C9A9AC;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0B0B0B;
+    color: #FAF4F2;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #FAF4F2;
+    outline-offset: 2px;
+  }
+}
+
+/* Flat hard-offset shadows & crisp 1.5px borders (no blur, no gradients) */
+.pm-shadow-black {
+  box-shadow: 4px 4px 0px #0B0B0B;
+}
+
+.pm-shadow-red {
+  box-shadow: 4px 4px 0px #8E1B24;
+}
+
+.pm-shadow-ivory {
+  box-shadow: 4px 4px 0px #FAF4F2;
+}
+
+.pm-border-15 {
+  border-width: 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
