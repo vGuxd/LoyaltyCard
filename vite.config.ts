@@ -7,37 +7,47 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: './',
+    build: {
+      cssCodeSplit: false,
+      rollupOptions: {
+        output: {
+          inlineDynamicImports: true,
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        injectRegister: false,
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
-          id: '/',
+          id: './',
           name: 'Passmark Staff Scanner & Loyalty',
           short_name: 'Passmark',
           description: 'Wallet loyalty cards and instant checkout scanner for small businesses.',
           theme_color: '#0B0B0B',
           background_color: '#8E1B24',
           display: 'standalone',
-          start_url: '/?view=scanner',
-          scope: '/',
+          start_url: './?view=scanner',
+          scope: './',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -54,7 +64,7 @@ export default defineConfig(() => {
         },
       }),
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-unbundled-src-assets-and-inline-html',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -65,6 +75,43 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          // Inline CSS and JS into dist/index.html so a single HTML file can be opened standalone anywhere
+          const indexHtmlPath = path.join(distDir, 'index.html');
+          if (fs.existsSync(indexHtmlPath)) {
+            let html = fs.readFileSync(indexHtmlPath, 'utf8');
+
+            // Remove root file:// redirect stub from built output
+            html = html.replace(/<script\s+data-root-file-redirect>[\s\S]*?<\/script>/g, '');
+            // Remove modulepreload hints for external chunks
+            html = html.replace(/<link[^>]+rel="modulepreload"[^>]*>/g, '');
+
+            // Inline stylesheet links
+            html = html.replace(
+              /<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/g,
+              (match, href: string) => {
+                const rel = href.replace(/^\.\//, '').replace(/^\//, '');
+                const cssPath = path.join(distDir, rel);
+                if (!fs.existsSync(cssPath)) return match;
+                const css = fs.readFileSync(cssPath, 'utf8');
+                return `<style>${css}</style>`;
+              },
+            );
+
+            // Inline main module script
+            html = html.replace(
+              /<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g,
+              (match, src: string) => {
+                const rel = src.replace(/^\.\//, '').replace(/^\//, '');
+                const jsPath = path.join(distDir, rel);
+                if (!fs.existsSync(jsPath)) return match;
+                const js = fs.readFileSync(jsPath, 'utf8').replace(/<\/script/gi, '<\\/script');
+                return `<script type="module">${js}</script>`;
+              },
+            );
+
+            fs.writeFileSync(indexHtmlPath, html, 'utf8');
           }
         },
       },

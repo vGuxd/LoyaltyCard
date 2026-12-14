@@ -33,6 +33,7 @@ import {
   formatDateTime,
   formatMoney,
   formatShortDate,
+  getPublicOrigin,
 } from '../lib/format.ts';
 import {
   customerDisplayName,
@@ -445,7 +446,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   const latestStats = snap.daily_stats.slice(-7);
   const todayStat = snap.daily_stats[snap.daily_stats.length - 1];
   const maxVisits = Math.max(1, ...latestStats.map((s) => s.visits));
-  const joinUrl = `${window.location.origin}/?view=join&org=${snap.org.id}&program=${snap.programs[0]?.id || ''}`;
+  const joinUrl = `${getPublicOrigin()}/?view=join&org=${snap.org.id}&program=${snap.programs[0]?.id || ''}`;
 
   const customLayoutAllowed = hasBool('custom_layout');
   const couponsAllowed = hasBool('coupons');

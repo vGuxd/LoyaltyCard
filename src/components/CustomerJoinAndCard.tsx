@@ -10,7 +10,7 @@ import {
   Store,
   Ticket,
 } from 'lucide-react';
-import { formatDateTime, formatMoney } from '../lib/format.ts';
+import { formatDateTime, formatMoney, getPublicOrigin } from '../lib/format.ts';
 import {
   customerDisplayName,
   type AppLink,
@@ -504,7 +504,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
             <button
               type="button"
               onClick={() => {
-                const link = `${window.location.origin}/?view=join&org=${data.org.id}&ref=${data.customer.referral_code}`;
+                const link = `${getPublicOrigin()}/?view=join&org=${data.org.id}&ref=${data.customer.referral_code}`;
                 void navigator.clipboard.writeText(link);
                 setCopiedRef(true);
                 setTimeout(() => setCopiedRef(false), 1800);

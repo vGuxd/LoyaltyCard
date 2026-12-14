@@ -1,5 +1,13 @@
 import QRCode from 'qrcode';
 
+export function getPublicOrigin(): string {
+  if (typeof window === 'undefined') return 'https://passmark.app';
+  if (window.location.protocol === 'file:' || window.location.origin === 'null') {
+    return 'https://passmark.app';
+  }
+  return window.location.origin;
+}
+
 export function formatMoney(minorUnits: number, currency = 'USD'): string {
   const value = minorUnits / 100;
   try {

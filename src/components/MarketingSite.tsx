@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { exportQrPosterPng, exportQrPosterPrintPdf, formatMoney } from '../lib/format.ts';
+import { exportQrPosterPng, exportQrPosterPrintPdf, formatMoney, getPublicOrigin } from '../lib/format.ts';
 import type { PassLayout, Plan, PlanEntitlement } from '../shared/types.ts';
 import { AppleWalletBadge, GoogleWalletBadge } from './WalletBadges.tsx';
 import { WalletPassPreview } from './WalletPassPreview.tsx';
@@ -268,7 +268,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
   }, []);
 
   const showcase = CARD_SHOWCASE_DATA[activeTab];
-  const posterJoinText = `${window.location.origin}/?view=join&org=11111111-1111-4111-8111-111111111111&biz=${encodeURIComponent(posterBusiness)}`;
+  const posterJoinText = `${getPublicOrigin()}/?view=join&org=11111111-1111-4111-8111-111111111111&biz=${encodeURIComponent(posterBusiness)}`;
 
   const handleSelectTab = (tab: PassLayout) => {
     setActiveTab(tab);

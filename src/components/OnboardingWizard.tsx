@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Download, FileText, Smartphone, Sparkles } from 'lucide-react';
-import { exportQrPosterPng, exportQrPosterPrintPdf } from '../lib/format.ts';
+import { exportQrPosterPng, exportQrPosterPrintPdf, getPublicOrigin } from '../lib/format.ts';
 import type { DesignTemplate, Industry, PassLayout } from '../shared/types.ts';
 import type { AppView } from './MarketingSite.tsx';
 import { WalletPassPreview } from './WalletPassPreview.tsx';
@@ -112,7 +112,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onNavigate, 
       if (!resp.ok) {
         throw new Error(data.error || 'Could not publish loyalty program');
       }
-      const origin = window.location.origin;
+      const origin = getPublicOrigin();
       const joinUrl = `${origin}/?view=join&org=${data.org.id}&program=${data.program.id}`;
       setCreatedResult({
         orgId: data.org.id,

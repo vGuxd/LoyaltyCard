@@ -16,8 +16,12 @@ function readInitialRoute(): {
   referralCode?: string;
   memberCode: string;
 } {
-  const params = new URLSearchParams(window.location.search);
-  const rawView = params.get('view');
+  const hashRaw = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
+  const hashParams = new URLSearchParams(hashRaw.startsWith('?') ? hashRaw.slice(1) : hashRaw);
+  const searchParams = new URLSearchParams(window.location.search);
+  const getParam = (key: string) => searchParams.get(key) || hashParams.get(key);
+
+  const rawView = getParam('view');
   const view: AppView =
     rawView === 'dashboard' ||
     rawView === 'onboarding' ||
@@ -29,10 +33,10 @@ function readInitialRoute(): {
 
   return {
     view,
-    orgId: params.get('org') || DEMO_ORG_ID,
-    programId: params.get('program') || undefined,
-    referralCode: params.get('ref') || undefined,
-    memberCode: params.get('code') || 'PM-RC-1042',
+    orgId: getParam('org') || DEMO_ORG_ID,
+    programId: getParam('program') || undefined,
+    referralCode: getParam('ref') || undefined,
+    memberCode: getParam('code') || 'PM-RC-1042',
   };
 }
 
@@ -47,32 +51,42 @@ export default function App() {
 
   const navigate = useCallback((nextView: AppView, params?: Record<string, string>) => {
     setView(nextView);
-    const url = new URL(window.location.href);
-    url.search = '';
+    const nextParams = new URLSearchParams();
     if (nextView !== 'marketing') {
-      url.searchParams.set('view', nextView);
+      nextParams.set('view', nextView);
     }
     if (params?.org) {
       setOrgId(params.org);
-      url.searchParams.set('org', params.org);
+      nextParams.set('org', params.org);
     }
     if (params?.program) {
       setProgramId(params.program);
-      url.searchParams.set('program', params.program);
+      nextParams.set('program', params.program);
     } else {
       setProgramId(undefined);
     }
     if (params?.ref) {
       setReferralCode(params.ref);
-      url.searchParams.set('ref', params.ref);
+      nextParams.set('ref', params.ref);
     } else {
       setReferralCode(undefined);
     }
     if (params?.code) {
       setMemberCode(params.code);
-      url.searchParams.set('code', params.code);
+      nextParams.set('code', params.code);
     }
-    window.history.pushState({}, '', url.toString());
+
+    if (window.location.protocol === 'file:') {
+      window.location.hash = nextParams.toString();
+    } else {
+      try {
+        const url = new URL(window.location.href);
+        url.search = nextParams.toString() ? `?${nextParams.toString()}` : '';
+        window.history.pushState({}, '', url.toString());
+      } catch {
+        window.location.hash = nextParams.toString();
+      }
+    }
     window.scrollTo({ top: 0 });
   }, []);
 
@@ -86,7 +100,11 @@ export default function App() {
       setMemberCode(parsed.memberCode);
     };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
   }, []);
 
   return (
