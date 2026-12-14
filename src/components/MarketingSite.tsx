@@ -213,10 +213,19 @@ const ENTITLEMENT_LABELS: Record<string, string> = {
 };
 
 export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
+  const [heroFrontCard, setHeroFrontCard] = useState<'roast' | 'pilates'>('roast');
+  const [heroFlipped, setHeroFlipped] = useState(false);
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<PassLayout>('stamp');
   const [cardValue, setCardValue] = useState<number>(CARD_SHOWCASE_DATA.stamp.initialValue);
   const [cardFlipped, setCardFlipped] = useState(false);
+
+  const [activeAlertIdx, setActiveAlertIdx] = useState(0);
+  const [alertTriggerCount, setAlertTriggerCount] = useState(0);
+
+  const [radarPos, setRadarPos] = useState<{ x: number; y: number }>({ x: 52, y: 48 });
+  const [radarManualInside, setRadarManualInside] = useState<boolean | null>(null);
 
   const [posterBusiness, setPosterBusiness] = useState('Roast & Crumb');
   const [posterHeadline, setPosterHeadline] = useState('Your 8th coffee is on us.');
@@ -459,38 +468,90 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right side phone wallet screen mockup */}
-          <div className="lg:col-span-5 flex justify-center">
+          {/* Right side interactive phone wallet screen mockup */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="lg:col-span-5 flex justify-center"
+          >
             <div className="w-full max-w-[360px] rounded-[34px] border-[2px] border-[#8E1B24] bg-[#151011] p-4 pm-shadow-red">
               <div className="mb-3 flex items-center justify-between px-2 font-mono text-[11px] text-[#C9A9AC]">
                 <span>09:41</span>
-                <span>WALLET</span>
+                <span>WALLET · TAP TO SWITCH</span>
                 <span>100%</span>
               </div>
               <div className="space-y-3">
-                <div className="rounded-[14px] border-[1.5px] border-[#FAF4F2]/40 bg-[#6B1118] px-4 py-2.5 text-[#FAF4F2] flex items-center justify-between">
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => {
+                    setHeroFrontCard((prev) => (prev === 'roast' ? 'pilates' : 'roast'));
+                    setHeroFlipped(false);
+                  }}
+                  className="w-full rounded-[14px] border-[1.5px] border-[#FAF4F2]/40 bg-[#6B1118] px-4 py-2.5 text-left text-[#FAF4F2] flex items-center justify-between cursor-pointer hover:border-[#FAF4F2]"
+                >
                   <div>
-                    <div className="font-mono text-[10px] uppercase text-[#C9A9AC]">Stacked Pass</div>
-                    <div className="font-display text-sm font-bold">Form Pilates · 7 Credits</div>
+                    <div className="font-mono text-[10px] uppercase text-[#C9A9AC]">
+                      {heroFrontCard === 'roast' ? 'Stacked Pass · Click to Bring Forward' : 'Swapped Pass · Click for Roast & Crumb'}
+                    </div>
+                    <div className="font-display text-sm font-bold">
+                      {heroFrontCard === 'roast' ? 'Form Pilates · 7 Credits' : 'Roast & Crumb · 6/8 Stamps'}
+                    </div>
                   </div>
-                  <span className="font-mono text-xs font-bold">TAP</span>
-                </div>
-                <WalletPassPreview
-                  orgName="Roast & Crumb"
-                  programName="Espresso Stamp Card"
-                  passLayout="stamp"
-                  memberName="Clara Osei"
-                  memberCode="PM-RC-1042"
-                  bgColor="#0B0B0B"
-                  fgColor="#FAF4F2"
-                  labelColor="#C9A9AC"
-                  currentValue={6}
-                  targetValue={8}
-                  roundsCompleted={2}
-                />
+                  <span className="font-mono text-xs font-bold">SWAP</span>
+                </motion.button>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={heroFrontCard}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {heroFrontCard === 'roast' ? (
+                      <WalletPassPreview
+                        orgName="Roast & Crumb"
+                        programName="Espresso Stamp Card"
+                        passLayout="stamp"
+                        memberName="Clara Osei"
+                        memberCode="PM-RC-1042"
+                        bgColor="#0B0B0B"
+                        fgColor="#FAF4F2"
+                        labelColor="#C9A9AC"
+                        currentValue={6}
+                        targetValue={8}
+                        roundsCompleted={2}
+                        flipped={heroFlipped}
+                        onFlip={() => setHeroFlipped((f) => !f)}
+                      />
+                    ) : (
+                      <WalletPassPreview
+                        orgName="Form Pilates"
+                        programName="10-Class Bundle"
+                        passLayout="multipass"
+                        memberName="Clara Osei"
+                        memberCode="PM-FP-2290"
+                        bgColor="#8E1B24"
+                        fgColor="#FAF4F2"
+                        labelColor="#FAF4F2"
+                        headerLabel="SOHO STUDIO"
+                        stripPattern="grid"
+                        stampIcon="ticket"
+                        currentValue={7}
+                        targetValue={10}
+                        roundsCompleted={1}
+                        flipped={heroFlipped}
+                        onFlip={() => setHeroFlipped((f) => !f)}
+                      />
+                    )}
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -517,13 +578,18 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                   key={key}
                   type="button"
                   onClick={() => handleSelectTab(key)}
-                  className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                    active
-                      ? 'border-[#0B0B0B] bg-[#0B0B0B] text-[#FAF4F2]'
-                      : 'border-[#FAF4F2]/50 bg-[#6B1118] text-[#FAF4F2] hover:border-[#FAF4F2]'
+                  className={`relative rounded-full border-[1.5px] px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                    active ? 'border-[#0B0B0B] text-[#FAF4F2]' : 'border-[#FAF4F2]/50 bg-[#6B1118] text-[#FAF4F2] hover:border-[#FAF4F2]'
                   }`}
                 >
-                  {CARD_SHOWCASE_DATA[key].label}
+                  {active && (
+                    <motion.span
+                      layoutId="showcaseTabPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#0B0B0B]"
+                    />
+                  )}
+                  <span className="relative z-10">{CARD_SHOWCASE_DATA[key].label}</span>
                 </button>
               );
             })}
@@ -534,10 +600,10 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${activeTab}-${cardFlipped ? 'back' : 'front'}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.18 }}
+                  initial={{ opacity: 0, rotateY: cardFlipped ? -14 : 14, scale: 0.97 }}
+                  animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotateY: cardFlipped ? 14 : -14, scale: 0.97 }}
+                  transition={{ duration: 0.2 }}
                   className="w-full flex justify-center"
                 >
                   <WalletPassPreview
@@ -555,6 +621,11 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                     tierName={showcase.tierName}
                     flipped={cardFlipped}
                     onFlip={() => setCardFlipped((f) => !f)}
+                    onSlotClick={
+                      activeTab === 'stamp' || activeTab === 'multipass'
+                        ? (idx) => setCardValue(idx + 1 === cardValue ? idx : idx + 1)
+                        : undefined
+                    }
                   />
                 </motion.div>
               </AnimatePresence>
@@ -565,23 +636,28 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                 {showcase.label} Card
               </div>
               <h3 className="font-display text-3xl font-extrabold">{showcase.programName}</h3>
-              <p className="text-base leading-relaxed text-[#C9A9AC]">{showcase.summary}</p>
+              <p className="text-base leading-relaxed text-[#C9A9AC]">
+                {showcase.summary}{' '}
+                {(activeTab === 'stamp' || activeTab === 'multipass') && 'Click any individual stamp circle or move your mouse across the pass to inspect tilt.'}
+              </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={handleSimulateShowcase}
                   className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-6 py-3 text-sm font-bold text-[#FAF4F2] transition-colors hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
                 >
                   {showcase.actionLabel}
-                </button>
-                <button
+                </motion.button>
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setCardFlipped((f) => !f)}
                   className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2]/60 px-5 py-3 text-sm font-bold text-[#FAF4F2] hover:border-[#FAF4F2] cursor-pointer"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Flip card
-                </button>
+                </motion.button>
               </div>
             </div>
           </div>
@@ -657,51 +733,186 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
           </div>
 
           <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-sm rounded-[26px] border-[1.5px] border-[#0B0B0B] bg-[#0B0B0B] p-6 text-[#FAF4F2] pm-shadow-black">
-              <div className="text-center font-mono text-xs text-[#C9A9AC]">Tuesday, 08:15</div>
-              <div className="mt-1 text-center font-display text-5xl font-extrabold tabular-nums">08:15</div>
-              <div className="mt-6 rounded-[18px] border-[1.5px] border-[#8E1B24] bg-[#6B1118] p-4 text-[#FAF4F2]">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-[6px] bg-[#0B0B0B] text-[10px] font-black text-[#FAF4F2]">
-                      R
-                    </span>
-                    ROAST & CRUMB
-                  </span>
-                  <span className="font-mono text-[10px] text-[#C9A9AC]">now</span>
+            {(() => {
+              const alerts = [
+                {
+                  time: '08:15',
+                  title: '2x Stamps Until 11:00am',
+                  body: 'Only 2 stamps left for your free signature espresso. Flash your card at Crosby or West Village.',
+                  label: 'Morning Boost',
+                },
+                {
+                  time: '14:00',
+                  title: '14-Day Win-Back: Free Oat Upgrade',
+                  body: 'We miss seeing your mug at the bar. Stop by this week for a complimentary oat pour.',
+                  label: 'Win-Back',
+                },
+                {
+                  time: '09:00',
+                  title: 'Happy Birthday, Clara',
+                  body: 'Your complimentary Cardamom Knot voucher is loaded inside your Apple Wallet pass.',
+                  label: 'Birthday',
+                },
+              ];
+              const currentAlert = alerts[activeAlertIdx % alerts.length];
+              return (
+                <div className="w-full max-w-sm rounded-[26px] border-[1.5px] border-[#0B0B0B] bg-[#0B0B0B] p-6 text-[#FAF4F2] pm-shadow-black">
+                  <div className="text-center font-mono text-xs text-[#C9A9AC]">Tuesday, {currentAlert.time}</div>
+                  <div className="mt-1 text-center font-display text-5xl font-extrabold tabular-nums">
+                    {currentAlert.time}
+                  </div>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`${activeAlertIdx}-${alertTriggerCount}`}
+                      initial={{ opacity: 0, y: -14, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+                      className="mt-6 rounded-[18px] border-[1.5px] border-[#8E1B24] bg-[#6B1118] p-4 text-[#FAF4F2]"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold">
+                        <span className="flex items-center gap-2">
+                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-[6px] bg-[#0B0B0B] text-[10px] font-black text-[#FAF4F2]">
+                            R
+                          </span>
+                          ROAST & CRUMB
+                        </span>
+                        <span className="font-mono text-[10px] text-[#C9A9AC]">now</span>
+                      </div>
+                      <div className="mt-2 font-display text-base font-bold">{currentAlert.title}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#FAF4F2]/90">{currentAlert.body}</p>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <div className="mt-5 flex flex-wrap justify-center gap-1.5">
+                    {alerts.map((al, idx) => (
+                      <button
+                        key={al.label}
+                        type="button"
+                        onClick={() => {
+                          setActiveAlertIdx(idx);
+                          setAlertTriggerCount((c) => c + 1);
+                        }}
+                        className={`rounded-full border px-3 py-1 font-mono text-[10px] font-bold transition-colors cursor-pointer ${
+                          activeAlertIdx === idx
+                            ? 'border-[#FAF4F2] bg-[#8E1B24] text-[#FAF4F2]'
+                            : 'border-[#6B1118] bg-[#151011] text-[#C9A9AC] hover:border-[#FAF4F2]'
+                        }`}
+                      >
+                        {al.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-2 font-display text-base font-bold">2x Stamps Until 11:00am</div>
-                <p className="mt-1 text-xs leading-relaxed text-[#FAF4F2]/90">
-                  Only 2 stamps left for your free signature espresso. Flash your card at Crosby or West Village.
-                </p>
-              </div>
-            </div>
+              );
+            })()}
           </div>
         </div>
       </section>
 
-      {/* 6. NEARBY ALERT (Obsidian Black) */}
+      {/* 6. NEARBY ALERT WITH CURSOR-REACTIVE GEOFENCE RADAR (Obsidian Black) */}
       <section className="bg-[#0B0B0B] text-[#FAF4F2] py-16 sm:py-24 px-4 sm:px-6 border-b-[1.5px] border-[#8E1B24]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center">
-            <div className="w-full max-w-sm rounded-[22px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5 pm-shadow-red">
-              <div className="flex items-center justify-between border-b border-[#8E1B24]/50 pb-3">
-                <div className="flex items-center gap-2 font-mono text-xs font-bold">
-                  <MapPin className="h-4 w-4 text-[#B8232E]" />
-                  150m Geofence Zone
+            {(() => {
+              const dist = Math.hypot(radarPos.x - 50, radarPos.y - 50);
+              const insideZone = radarManualInside !== null ? radarManualInside : dist <= 28;
+              return (
+                <div className="w-full max-w-sm rounded-[22px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5 pm-shadow-red">
+                  <div className="flex items-center justify-between border-b border-[#8E1B24]/50 pb-3">
+                    <div className="flex items-center gap-2 font-mono text-xs font-bold">
+                      <MapPin className="h-4 w-4 text-[#B8232E]" />
+                      150m Geofence Zone
+                    </div>
+                    <span className="font-mono text-[10px] text-[#C9A9AC]">
+                      {insideZone ? 'INSIDE RADIUS' : 'MOVE CURSOR NEAR SHOP'}
+                    </span>
+                  </div>
+
+                  {/* Interactive cursor geofence radar */}
+                  <div
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const nx = Math.min(92, Math.max(8, ((e.clientX - rect.left) / rect.width) * 100));
+                      const ny = Math.min(92, Math.max(8, ((e.clientY - rect.top) / rect.height) * 100));
+                      setRadarManualInside(null);
+                      setRadarPos({ x: nx, y: ny });
+                    }}
+                    onClick={() => setRadarManualInside((prev) => !(prev ?? insideZone))}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setRadarManualInside((prev) => !(prev ?? insideZone));
+                      }
+                    }}
+                    aria-label="Interactive 150m store geofence preview — move mouse or press enter to toggle proximity alert"
+                    className="relative mt-4 h-36 w-full overflow-hidden rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] cursor-crosshair select-none"
+                  >
+                    {/* Street grid SVG */}
+                    <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-25" aria-hidden="true">
+                      <defs>
+                        <pattern id="radar-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#C9A9AC" strokeWidth="1" />
+                        </pattern>
+                      </defs>
+                      <rect width="100%" height="100%" fill="url(#radar-grid)" />
+                    </svg>
+
+                    {/* 150m circle around store center */}
+                    <div
+                      className={`pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-dashed transition-colors ${
+                        insideZone ? 'border-[#FAF4F2] bg-[#8E1B24]/30' : 'border-[#8E1B24]'
+                      }`}
+                    />
+                    {/* Store center marker */}
+                    <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-[8px] border border-[#FAF4F2] bg-[#8E1B24] font-display text-xs font-black">
+                      R
+                    </div>
+                    {/* Shopper cursor dot */}
+                    <motion.div
+                      animate={{ left: `${radarPos.x}%`, top: `${radarPos.y}%` }}
+                      transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+                      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-[2px] border-[#0B0B0B] bg-[#FAF4F2]"
+                    />
+                  </div>
+
+                  <AnimatePresence mode="wait">
+                    {insideZone ? (
+                      <motion.div
+                        key="inside"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        className="mt-4 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-[#FAF4F2]"
+                      >
+                        <div className="font-display text-sm font-bold">You’re steps from Roast & Crumb</div>
+                        <p className="mt-1 text-xs text-[#FAF4F2]/90">
+                          1 free Cardamom Knot voucher ready to scan at Crosby Flagship.
+                        </p>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="outside"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="mt-4 rounded-[14px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] p-4 text-[#C9A9AC]"
+                      >
+                        <div className="font-display text-sm font-bold text-[#FAF4F2]">Outside geofence</div>
+                        <p className="mt-1 text-xs">
+                          Move your cursor into the center circle (or tap the map) to trigger the lock-screen pass alert.
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <p className="mt-3 font-mono text-[11px] text-[#C9A9AC]">
+                    Illustrative lock-screen proximity preview (Apple Wallet relevant locations; 150m default radius in schema).
+                  </p>
                 </div>
-                <span className="font-mono text-[10px] text-[#C9A9AC]">LOCK SCREEN</span>
-              </div>
-              <div className="mt-4 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-[#FAF4F2]">
-                <div className="font-display text-sm font-bold">You’re steps from Roast & Crumb</div>
-                <p className="mt-1 text-xs text-[#FAF4F2]/90">
-                  1 free Cardamom Knot voucher ready to scan at Crosby Flagship.
-                </p>
-              </div>
-              <p className="mt-3 font-mono text-[11px] text-[#C9A9AC]">
-                Illustrative lock-screen proximity preview (Apple Wallet relevant locations; 150m default radius in schema).
-              </p>
-            </div>
+              );
+            })()}
           </div>
 
           <div className="lg:col-span-7 order-1 lg:order-2 space-y-4">
@@ -709,7 +920,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
               Remind regulars when they walk past your door.
             </h2>
             <p className="text-base leading-relaxed text-[#C9A9AC]">
-              Pin shop coordinates on each location record. When a pass holder walks nearby, Apple Wallet surfaces their loyalty card automatically on their lock screen.
+              Pin shop coordinates on each location record. Move your pointer across the 150m zone preview to see how Apple Wallet surfaces a loyalty card automatically when a regular walks nearby.
             </p>
           </div>
         </div>
@@ -772,15 +983,20 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
               { n: '02', title: 'Join', body: 'Customer enters name and email in 15 seconds with clear GDPR toggles.' },
               { n: '03', title: 'Save', body: 'Card saves natively to Apple Wallet, Google Wallet, or mobile browser.' },
               { n: '04', title: 'Return', body: 'Staff scan in 1 tap at checkout; ledger & milestones update live.' },
-            ].map((step) => (
-              <div
+            ].map((step, i) => (
+              <motion.div
                 key={step.n}
-                className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 text-[#FAF4F2] pm-shadow-red"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.24, delay: i * 0.06 }}
+                whileHover={{ y: -5 }}
+                className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 text-[#FAF4F2] pm-shadow-red transition-colors hover:border-[#FAF4F2]"
               >
                 <div className="font-mono text-sm font-bold text-[#B8232E]">{step.n}</div>
                 <h3 className="mt-4 font-display text-2xl font-extrabold">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#C9A9AC]">{step.body}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -914,9 +1130,11 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
               <div className="mt-2 font-display text-xl font-bold">How was Crosby Flagship today?</div>
               <div className="mt-4 flex gap-2">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <button
+                  <motion.button
                     key={n}
                     type="button"
+                    whileHover={{ scale: 1.12 }}
+                    whileTap={{ scale: 0.92 }}
                     onClick={() => setPreviewRating(n)}
                     aria-label={`Rate ${n} stars`}
                     className={`flex h-11 w-11 items-center justify-center rounded-[12px] border-[1.5px] transition-colors cursor-pointer ${
@@ -926,26 +1144,35 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                     }`}
                   >
                     <Star className="h-5 w-5" fill={previewRating >= n ? 'currentColor' : 'none'} />
-                  </button>
+                  </motion.button>
                 ))}
               </div>
-              <div className="mt-5 rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] p-4 text-xs">
-                {previewRating >= 4 ? (
-                  <div>
-                    <div className="font-bold">Routed to public Google Review URL</div>
-                    <p className="mt-1 text-[#C9A9AC]">
-                      “Love hearing that! Mind leaving us a quick 5-second Google review?”
-                    </p>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="font-bold">Routed to private manager feedback</div>
-                    <p className="mt-1 text-[#C9A9AC]">
-                      Captured inside your dashboard so a manager can follow up directly.
-                    </p>
-                  </div>
-                )}
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={previewRating >= 4 ? 'public' : 'private'}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.16 }}
+                  className="mt-5 rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] p-4 text-xs"
+                >
+                  {previewRating >= 4 ? (
+                    <div>
+                      <div className="font-bold">Routed to public Google Review URL</div>
+                      <p className="mt-1 text-[#C9A9AC]">
+                        “Love hearing that! Mind leaving us a quick 5-second Google review?”
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="font-bold">Routed to private manager feedback</div>
+                      <p className="mt-1 text-[#C9A9AC]">
+                        Captured inside your dashboard so a manager can follow up directly.
+                      </p>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
@@ -982,24 +1209,30 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
             </div>
 
             <div className="inline-flex rounded-full border-[1.5px] border-[#8E1B24] bg-[#151011] p-1">
-              <button
-                type="button"
-                onClick={() => setBillingCycle('month')}
-                className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer ${
-                  billingCycle === 'month' ? 'bg-[#8E1B24] text-[#FAF4F2]' : 'text-[#C9A9AC]'
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                onClick={() => setBillingCycle('year')}
-                className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer ${
-                  billingCycle === 'year' ? 'bg-[#8E1B24] text-[#FAF4F2]' : 'text-[#C9A9AC]'
-                }`}
-              >
-                Yearly (2 mos free)
-              </button>
+              {(['month', 'year'] as const).map((cycle) => {
+                const active = billingCycle === cycle;
+                return (
+                  <button
+                    key={cycle}
+                    type="button"
+                    onClick={() => setBillingCycle(cycle)}
+                    className={`relative rounded-full px-4 py-2 text-xs font-bold cursor-pointer ${
+                      active ? 'text-[#FAF4F2]' : 'text-[#C9A9AC] hover:text-[#FAF4F2]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="billingTogglePill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#8E1B24]"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {cycle === 'month' ? 'Monthly' : 'Yearly (2 mos free)'}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1010,8 +1243,10 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
               const isPopular = plan.code === 'growth';
 
               return (
-                <div
+                <motion.div
                   key={plan.id}
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                   className={`flex flex-col justify-between rounded-[22px] border-[1.5px] p-7 ${
                     isPopular
                       ? 'border-[#FAF4F2] bg-[#8E1B24] text-[#FAF4F2] pm-shadow-black'
@@ -1070,7 +1305,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                   >
                     Start {plan.trial_days}-day free trial
                   </button>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1111,9 +1346,21 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-lg font-bold text-[#FAF4F2] hover:bg-[#151011] cursor-pointer"
                   >
                     <span>{item.q}</span>
-                    <ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#B8232E]' : ''}`} />
+                    <ChevronDown className={`h-5 w-5 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#B8232E]' : ''}`} />
                   </button>
-                  {isOpen && <div className="px-6 pb-5 text-sm leading-relaxed text-[#C9A9AC]">{item.a}</div>}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.18 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-6 pb-5 text-sm leading-relaxed text-[#C9A9AC]">{item.a}</div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -1190,48 +1437,66 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
 
       {/* 15. FLOATING ASK US CHAT BUBBLE */}
       <div className="fixed bottom-5 right-5 z-50">
-        {chatOpen ? (
-          <div className="w-80 rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] text-[#FAF4F2] pm-shadow-red overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#8E1B24] bg-[#8E1B24] px-4 py-3">
-              <span className="font-display text-sm font-bold">Ask us</span>
-              <button type="button" onClick={() => setChatOpen(false)} aria-label="Close chat" className="cursor-pointer">
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="max-h-60 space-y-2 overflow-y-auto p-4 text-xs">
-              {chatMessages.map((m, i) => (
-                <div
-                  key={i}
-                  className={`rounded-[12px] px-3 py-2 ${
-                    m.from === 'bot' ? 'bg-[#151011] border border-[#8E1B24] text-[#FAF4F2]' : 'bg-[#8E1B24] text-[#FAF4F2] ml-6'
-                  }`}
-                >
-                  {m.text}
-                </div>
-              ))}
-            </div>
-            <form onSubmit={handleChatSubmit} className="flex border-t border-[#8E1B24]">
-              <input
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Ask a question..."
-                className="flex-1 bg-[#0B0B0B] px-3 py-2.5 text-xs text-[#FAF4F2] outline-none"
-              />
-              <button type="submit" className="bg-[#8E1B24] px-4 text-xs font-bold text-[#FAF4F2] cursor-pointer">
-                Send
-              </button>
-            </form>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setChatOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-5 py-3 text-sm font-bold text-[#FAF4F2] pm-shadow-black hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
-          >
-            <MessageSquare className="h-4 w-4" />
-            Ask us
-          </button>
-        )}
+        <AnimatePresence mode="wait">
+          {chatOpen ? (
+            <motion.div
+              key="chat-drawer"
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+              className="w-80 rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] text-[#FAF4F2] pm-shadow-red overflow-hidden"
+            >
+              <div className="flex items-center justify-between border-b border-[#8E1B24] bg-[#8E1B24] px-4 py-3">
+                <span className="font-display text-sm font-bold">Ask us</span>
+                <button type="button" onClick={() => setChatOpen(false)} aria-label="Close chat" className="cursor-pointer">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="max-h-60 space-y-2 overflow-y-auto p-4 text-xs">
+                {chatMessages.map((m, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.14 }}
+                    className={`rounded-[12px] px-3 py-2 ${
+                      m.from === 'bot' ? 'bg-[#151011] border border-[#8E1B24] text-[#FAF4F2]' : 'bg-[#8E1B24] text-[#FAF4F2] ml-6'
+                    }`}
+                  >
+                    {m.text}
+                  </motion.div>
+                ))}
+              </div>
+              <form onSubmit={handleChatSubmit} className="flex border-t border-[#8E1B24]">
+                <input
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder="Ask a question..."
+                  className="flex-1 bg-[#0B0B0B] px-3 py-2.5 text-xs text-[#FAF4F2] outline-none"
+                />
+                <button type="submit" className="bg-[#8E1B24] px-4 text-xs font-bold text-[#FAF4F2] cursor-pointer">
+                  Send
+                </button>
+              </form>
+            </motion.div>
+          ) : (
+            <motion.button
+              key="chat-fab"
+              type="button"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setChatOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-5 py-3 text-sm font-bold text-[#FAF4F2] pm-shadow-black hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+            >
+              <MessageSquare className="h-4 w-4" />
+              Ask us
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Modals: Book a call, Partners, Cookie preferences */}

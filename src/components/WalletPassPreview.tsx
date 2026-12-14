@@ -1,5 +1,6 @@
-import React, { useId } from 'react';
+import React, { useId, useRef } from 'react';
 import { Check, Coffee, Crown, Star, Ticket } from 'lucide-react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import type { PassLayout } from '../shared/types.ts';
 
 export interface WalletPassPreviewProps {
@@ -22,6 +23,8 @@ export interface WalletPassPreviewProps {
   currency?: string;
   flipped?: boolean;
   onFlip?: () => void;
+  onSlotClick?: (slotIndex: number) => void;
+  interactiveTilt?: boolean;
   showTierBadge?: boolean;
   showNextMilestone?: boolean;
 }
@@ -64,10 +67,36 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
   currency = 'USD',
   flipped = false,
   onFlip,
+  onSlotClick,
+  interactiveTilt = true,
   showTierBadge = true,
   showNextMilestone = true,
 }) => {
   const patternId = useId();
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springConfig = { stiffness: 260, damping: 22 };
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!interactiveTilt || shouldReduceMotion || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const isRedBg = bgColor.toUpperCase() === '#8E1B24' || bgColor.toUpperCase() === '#6B1118';
   const borderCol = isRedBg ? '#0B0B0B' : '#FAF4F2';
   const subtleSurface = isRedBg ? '#6B1118' : '#151011';
@@ -91,9 +120,28 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
     }
   })();
 
+  const motionTiltProps = interactiveTilt && !shouldReduceMotion
+    ? {
+        style: {
+          backgroundColor: bgColor,
+          color: fgColor,
+          borderColor: borderCol,
+          rotateX,
+          rotateY,
+          transformPerspective: 900,
+        },
+        whileTap: onFlip ? { scale: 0.985 } : undefined,
+      }
+    : {
+        style: { backgroundColor: bgColor, color: fgColor, borderColor: borderCol },
+      };
+
   if (flipped) {
     return (
-      <div
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
         onClick={onFlip}
         role={onFlip ? 'button' : undefined}
         tabIndex={onFlip ? 0 : undefined}
@@ -103,8 +151,8 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
             onFlip();
           }
         }}
-        style={{ backgroundColor: bgColor, color: fgColor, borderColor: borderCol }}
-        className={`relative w-full max-w-[340px] rounded-[20px] border-[1.5px] p-5 transition-transform duration-200 ${onFlip ? 'cursor-pointer' : ''}`}
+        {...motionTiltProps}
+        className={`relative w-full max-w-[340px] rounded-[20px] border-[1.5px] p-5 ${onFlip ? 'cursor-pointer' : ''}`}
       >
         <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: labelColor }}>
           <span className="font-display text-sm font-bold uppercase tracking-tight">{orgName}</span>
@@ -137,12 +185,17 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
             Tap pass to flip back
           </div>
         )}
-      </div>
+      </motion.div>
     );
   }
 
+  const ratio = Math.min(1, Math.max(0.12, currentValue / Math.max(1, targetValue)));
+
   return (
-    <div
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       onClick={onFlip}
       role={onFlip ? 'button' : undefined}
       tabIndex={onFlip ? 0 : undefined}
@@ -152,8 +205,8 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
           onFlip();
         }
       }}
-      style={{ backgroundColor: bgColor, color: fgColor, borderColor: borderCol }}
-      className={`relative w-full max-w-[340px] overflow-hidden rounded-[20px] border-[1.5px] transition-transform duration-200 ${onFlip ? 'cursor-pointer' : ''}`}
+      {...motionTiltProps}
+      className={`relative w-full max-w-[340px] overflow-hidden rounded-[20px] border-[1.5px] ${onFlip ? 'cursor-pointer' : ''}`}
     >
       <div className="flex items-center justify-between px-5 pt-4 pb-3">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -228,16 +281,29 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
                 {Array.from({ length: Math.min(targetValue, 10) }).map((_, i) => {
                   const filled = i < currentValue;
                   return (
-                    <div
-                      key={i}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] transition-colors"
+                    <motion.div
+                      key={`${i}-${filled ? 'on' : 'off'}`}
+                      initial={filled && !shouldReduceMotion ? { scale: 0.72, opacity: 0.7 } : false}
+                      animate={{ scale: 1, opacity: 1 }}
+                      whileHover={onSlotClick && !shouldReduceMotion ? { scale: 1.12 } : undefined}
+                      whileTap={onSlotClick && !shouldReduceMotion ? { scale: 0.92 } : undefined}
+                      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                      onClick={(e) => {
+                        if (onSlotClick) {
+                          e.stopPropagation();
+                          onSlotClick(i);
+                        }
+                      }}
+                      className={`flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] transition-colors ${
+                        onSlotClick ? 'cursor-pointer' : ''
+                      }`}
                       style={{
                         borderColor: filled ? '#FAF4F2' : fgColor,
                         backgroundColor: filled ? '#8E1B24' : bgColor,
                       }}
                     >
                       {renderStampIcon(stampIcon, filled, fgColor, '#FAF4F2')}
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -247,16 +313,23 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
               <div className="font-mono text-[10px] uppercase tracking-wider" style={{ color: labelColor }}>
                 {programName}
               </div>
-              <div className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-tight">
+              <motion.div
+                key={balanceText}
+                initial={!shouldReduceMotion ? { y: 4, opacity: 0.6 } : false}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.16 }}
+                className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-tight"
+              >
                 {balanceText}
-              </div>
+              </motion.div>
               {showNextMilestone && (
                 <div className="mt-3">
                   <div className="h-2 w-full overflow-hidden rounded-full border" style={{ borderColor: fgColor, backgroundColor: bgColor }}>
-                    <div
-                      className="h-full"
+                    <motion.div
+                      className="h-full w-full origin-left"
+                      animate={{ scaleX: ratio }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 26 }}
                       style={{
-                        width: `${Math.min(100, Math.max(12, Math.round((currentValue / Math.max(1, targetValue)) * 100)))}%`,
                         backgroundColor: isRedBg ? '#FAF4F2' : '#8E1B24',
                       }}
                     />
@@ -305,6 +378,6 @@ export const WalletPassPreview: React.FC<WalletPassPreviewProps> = ({
           </svg>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

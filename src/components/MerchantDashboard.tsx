@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   Calendar,
@@ -209,6 +210,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   const [banner, setBanner] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [upgradePrompt, setUpgradePrompt] = useState<{ requiredPlan: PlanCode; message: string } | null>(null);
+  const [hoveredStatIdx, setHoveredStatIdx] = useState<number | null>(null);
 
   // Customers state
   const [custQuery, setCustQuery] = useState('');
@@ -518,19 +520,28 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
               const Icon = item.icon;
               const active = section === item.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => setSection(item.id)}
-                  className={`flex items-center gap-2.5 rounded-[14px] border-[1.5px] px-3.5 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
+                  className={`relative flex items-center gap-2.5 rounded-[14px] border-[1.5px] px-3.5 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#FAF4F2] bg-[#8E1B24] text-[#FAF4F2] pm-shadow-ivory'
+                      ? 'border-[#FAF4F2] text-[#FAF4F2] pm-shadow-ivory'
                       : 'border-[#6B1118] bg-[#151011] text-[#C9A9AC] hover:border-[#FAF4F2] hover:text-[#FAF4F2]'
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                </button>
+                  {active && (
+                    <motion.span
+                      layoutId="dashNavActive"
+                      transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                      className="absolute inset-0 rounded-[12px] bg-[#8E1B24]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-4 w-4 shrink-0" />
+                  <span className="relative z-10 truncate">{item.label}</span>
+                </motion.button>
               );
             })}
           </nav>
@@ -538,34 +549,58 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
         {/* Main Workspace Panel */}
         <main className="space-y-6 lg:col-span-9 min-w-0">
-          {banner && (
-            <div className="flex items-center gap-2 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-sm font-semibold">
-              <Check className="h-4 w-4 shrink-0" />
-              <span>{banner}</span>
-            </div>
-          )}
-          {error && (
-            <div className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#6B1118] p-4 text-sm font-semibold">
-              {error}
-            </div>
-          )}
-          {upgradePrompt && (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-5 pm-shadow-ivory">
-              <div>
-                <div className="font-mono text-xs uppercase tracking-wider text-[#FAF4F2]/80">
-                  Plan Upgrade Required ({upgradePrompt.requiredPlan.toUpperCase()})
-                </div>
-                <div className="mt-1 font-display text-lg font-bold">{upgradePrompt.message}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSection('billing')}
-                className="rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-2 text-xs font-bold text-[#0B0B0B] cursor-pointer"
+          <AnimatePresence>
+            {banner && (
+              <motion.div
+                key="dash-banner"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className="flex items-center gap-2 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-sm font-semibold"
               >
-                Review Plans & Upgrade
-              </button>
-            </div>
-          )}
+                <Check className="h-4 w-4 shrink-0" />
+                <span>{banner}</span>
+              </motion.div>
+            )}
+            {error && (
+              <motion.div
+                key="dash-error"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#6B1118] p-4 text-sm font-semibold"
+              >
+                {error}
+              </motion.div>
+            )}
+            {upgradePrompt && (
+              <motion.div
+                key="dash-upgrade"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-5 pm-shadow-ivory"
+              >
+                <div>
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#FAF4F2]/80">
+                    Plan Upgrade Required ({upgradePrompt.requiredPlan.toUpperCase()})
+                  </div>
+                  <div className="mt-1 font-display text-lg font-bold">{upgradePrompt.message}</div>
+                </div>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setSection('billing')}
+                  className="rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-2 text-xs font-bold text-[#0B0B0B] cursor-pointer"
+                >
+                  Review Plans & Upgrade
+                </motion.button>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* 1. HOME */}
           {section === 'home' && (
@@ -584,11 +619,16 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     sub: 'Last 7 days',
                   },
                 ].map((kpi) => (
-                  <div key={kpi.label} className="rounded-[18px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5">
+                  <motion.div
+                    key={kpi.label}
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.16 }}
+                    className="rounded-[18px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5 hover:border-[#FAF4F2] transition-colors"
+                  >
                     <div className="font-mono text-[11px] uppercase text-[#C9A9AC]">{kpi.label}</div>
                     <div className="mt-2 font-display text-3xl font-extrabold tabular-nums">{kpi.value}</div>
                     <div className="mt-1 text-xs text-[#C9A9AC]">{kpi.sub}</div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 
@@ -610,7 +650,13 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 </div>
 
                 <div className="mt-6">
-                  <svg viewBox="0 0 700 220" className="w-full h-56" role="img" aria-label="7-day visits and redemptions bar chart">
+                  <svg
+                    viewBox="0 0 700 220"
+                    className="w-full h-56"
+                    role="img"
+                    aria-label="7-day visits and redemptions bar chart"
+                    onMouseLeave={() => setHoveredStatIdx(null)}
+                  >
                     <defs>
                       <pattern id="pm-chart-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                         <line x1="0" y1="0" x2="0" y2="8" stroke="#FAF4F2" strokeWidth="2" />
@@ -620,16 +666,32 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       const xBase = 24 + i * 96;
                       const vH = Math.max(8, Math.round((s.visits / maxVisits) * 145));
                       const rH = Math.max(4, Math.round(((s.rewards_redeemed * 3) / maxVisits) * 145));
+                      const isHovered = hoveredStatIdx === i;
                       return (
-                        <g key={s.id}>
+                        <g
+                          key={s.id}
+                          className="cursor-pointer"
+                          onMouseEnter={() => setHoveredStatIdx(i)}
+                          onClick={() => setHoveredStatIdx(isHovered ? null : i)}
+                        >
+                          <rect
+                            x={xBase - 10}
+                            y={10}
+                            width="82"
+                            height="198"
+                            rx="10"
+                            fill={isHovered ? '#0B0B0B' : 'transparent'}
+                            stroke={isHovered ? '#FAF4F2' : 'transparent'}
+                            strokeWidth="1.5"
+                          />
                           <rect
                             x={xBase}
                             y={175 - vH}
                             width="30"
                             height={vH}
-                            fill="#8E1B24"
+                            fill={isHovered ? '#B8232E' : '#8E1B24'}
                             stroke="#FAF4F2"
-                            strokeWidth="1.5"
+                            strokeWidth={isHovered ? '2' : '1.5'}
                             rx="4"
                           />
                           <rect
@@ -639,19 +701,75 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                             height={rH}
                             fill="url(#pm-chart-hatch)"
                             stroke="#FAF4F2"
-                            strokeWidth="1.5"
+                            strokeWidth={isHovered ? '2' : '1.5'}
                             rx="4"
                           />
                           <text x={xBase + 15} y={170 - vH} textAnchor="middle" fill="#FAF4F2" fontSize="11" fontFamily="monospace">
                             {s.visits}
                           </text>
-                          <text x={xBase + 31} y={198} textAnchor="middle" fill="#C9A9AC" fontSize="11" fontFamily="monospace">
+                          <text
+                            x={xBase + 31}
+                            y={198}
+                            textAnchor="middle"
+                            fill={isHovered ? '#FAF4F2' : '#C9A9AC'}
+                            fontSize="11"
+                            fontFamily="monospace"
+                          >
                             {formatShortDate(s.stat_date)}
                           </text>
                         </g>
                       );
                     })}
                   </svg>
+
+                  <div className="mt-3 min-h-[46px] rounded-[14px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                    <AnimatePresence mode="wait">
+                      {hoveredStatIdx !== null && latestStats[hoveredStatIdx] ? (
+                        <motion.div
+                          key={latestStats[hoveredStatIdx].id}
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.14 }}
+                          className="flex w-full flex-wrap items-center justify-between gap-3 text-xs"
+                        >
+                          <span className="font-mono font-bold text-[#FAF4F2]">
+                            {formatShortDate(latestStats[hoveredStatIdx].stat_date)}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#C9A9AC]">
+                            <span>
+                              Visits: <strong className="text-[#FAF4F2]">{latestStats[hoveredStatIdx].visits}</strong>
+                            </span>
+                            <span>
+                              Returning:{' '}
+                              <strong className="text-[#FAF4F2]">{latestStats[hoveredStatIdx].returning_visits}</strong>
+                            </span>
+                            <span>
+                              Redeemed:{' '}
+                              <strong className="text-[#FAF4F2]">{latestStats[hoveredStatIdx].rewards_redeemed}</strong>
+                            </span>
+                            <span>
+                              Revenue:{' '}
+                              <strong className="text-[#FAF4F2]">
+                                {formatMoney(latestStats[hoveredStatIdx].spend_minor, snap.org.default_currency)}
+                              </strong>
+                            </span>
+                          </div>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="chart-hint"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.14 }}
+                          className="font-mono text-[11px] text-[#C9A9AC]"
+                        >
+                          Hover or click any day column above to inspect visits, returning regulars, redemptions, and revenue.
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
               </div>
 

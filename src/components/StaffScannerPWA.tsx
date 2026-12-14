@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   Camera,
@@ -364,10 +365,13 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
 
             <div className="mt-4 grid grid-cols-3 gap-2.5">
               {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Clear', '0', 'Go'].map((k) => (
-                <button
+                <motion.button
                   key={k}
                   type="button"
                   disabled={busy}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.93 }}
+                  transition={{ duration: 0.12 }}
                   onClick={() => {
                     if (k === 'Clear') setPin('');
                     else if (k === 'Go') void handlePinLogin(pin);
@@ -384,7 +388,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                   }`}
                 >
                   {k}
-                </button>
+                </motion.button>
               ))}
             </div>
           </div>
@@ -570,21 +574,43 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
 
         {/* Right column: Active Card & Actions */}
         <section className="space-y-5 lg:col-span-7">
-          {error && (
-            <div className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-sm font-semibold">
-              {error}
-            </div>
-          )}
-          {notice && (
-            <div className="flex items-center gap-2 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#151011] p-4 text-sm font-semibold text-[#FAF4F2]">
-              <Check className="h-4 w-4 text-[#8E1B24] shrink-0" />
-              <span>{notice}</span>
-            </div>
-          )}
+          <AnimatePresence>
+            {error && (
+              <motion.div
+                key="scan-err"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-sm font-semibold"
+              >
+                {error}
+              </motion.div>
+            )}
+            {notice && (
+              <motion.div
+                key="scan-notice"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className="flex items-center gap-2 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#151011] p-4 text-sm font-semibold text-[#FAF4F2]"
+              >
+                <Check className="h-4 w-4 text-[#8E1B24] shrink-0" />
+                <span>{notice}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {lookup ? (
             <>
-              <div className="rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-6 pm-shadow-ivory">
+              <motion.div
+                key={lookup.card.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className="rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-6 pm-shadow-ivory"
+              >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="font-mono text-xs uppercase tracking-widest text-[#FAF4F2]/80">
@@ -633,51 +659,61 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
 
                   {layout === 'prepaid' ? (
                     <>
-                      <button
+                      <motion.button
                         type="button"
                         disabled={busy}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('topup')}
                         className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-3 text-sm font-bold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#FAF4F2] cursor-pointer"
                       >
                         <Plus className="h-4 w-4" /> Top Up Balance
-                      </button>
-                      <button
+                      </motion.button>
+                      <motion.button
                         type="button"
                         disabled={busy}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('spend')}
                         className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-5 py-3 text-sm font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
                       >
                         <CreditCard className="h-4 w-4" /> Deduct Order
-                      </button>
+                      </motion.button>
                     </>
                   ) : layout === 'multipass' ? (
-                    <button
+                    <motion.button
                       type="button"
                       disabled={busy}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => void dispatchScan('multipass_use')}
                       className="sm:col-span-2 flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-3 text-sm font-bold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#FAF4F2] cursor-pointer"
                     >
                       <MinusCircle className="h-4 w-4" /> Check Off 1 Visit From Bundle
-                    </button>
+                    </motion.button>
                   ) : (
                     <>
-                      <button
+                      <motion.button
                         type="button"
                         disabled={busy}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('earn')}
                         className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-3 text-sm font-bold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#FAF4F2] cursor-pointer"
                       >
                         <ScanLine className="h-4 w-4" />{' '}
                         {layout === 'points' || layout === 'tier' ? 'Award Points' : 'Issue Stamp (+1)'}
-                      </button>
-                      <button
+                      </motion.button>
+                      <motion.button
                         type="button"
                         disabled={busy}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('redeem_reward')}
                         className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-5 py-3 text-sm font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
                       >
                         <Gift className="h-4 w-4" /> Redeem Reward
-                      </button>
+                      </motion.button>
                     </>
                   )}
                 </div>
@@ -697,7 +733,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                     </button>
                   </div>
                 )}
-              </div>
+              </motion.div>
 
               {/* Ledger History with Append-Only Reversal */}
               <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5">
