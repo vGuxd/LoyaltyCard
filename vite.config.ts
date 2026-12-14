@@ -77,13 +77,12 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
 
-          // Inline CSS and JS into dist/index.html so a single HTML file can be opened standalone anywhere
           const indexHtmlPath = path.join(distDir, 'index.html');
           if (fs.existsSync(indexHtmlPath)) {
             let html = fs.readFileSync(indexHtmlPath, 'utf8');
 
-            // Remove root file:// redirect stub from built output
-            html = html.replace(/<script\s+data-root-file-redirect>[\s\S]*?<\/script>/g, '');
+            // Remove static fallback redirect stub from compiled bundle
+            html = html.replace(/<script\s+data-static-fallback>[\s\S]*?<\/script>/g, '');
             // Remove modulepreload hints for external chunks
             html = html.replace(/<link[^>]+rel="modulepreload"[^>]*>/g, '');
 
@@ -112,6 +111,17 @@ export default defineConfig(() => {
             );
 
             fs.writeFileSync(indexHtmlPath, html, 'utf8');
+
+            // Sync self-contained single-file bundle to docs/index.html so GitHub Pages / root exports work immediately
+            const docsDir = path.resolve(__dirname, 'docs');
+            fs.mkdirSync(docsDir, {recursive: true});
+            fs.writeFileSync(path.join(docsDir, 'index.html'), html, 'utf8');
+            for (const assetName of ['apple-touch-icon.png', 'icon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png', 'manifest.webmanifest']) {
+              const srcFile = path.join(distDir, assetName);
+              if (fs.existsSync(srcFile)) {
+                fs.copyFileSync(srcFile, path.join(docsDir, assetName));
+              }
+            }
           }
         },
       },
