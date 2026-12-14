@@ -509,6 +509,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
               {/* 1. Loyalty Stamp Card */}
               <div className="flex justify-center">
                 <WalletPassPreview
+                  variant="app"
                   orgName={data.org.name}
                   programName="Loyalty Card"
                   passLayout={layout}
@@ -516,7 +517,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
                   fgColor={data.design?.foreground_color || '#F7F4EC'}
                   labelColor={data.design?.label_color || '#EDD9B5'}
                   headerLabel={data.design?.label_text?.en?.header || 'MEMBER PASS'}
-                  footerNote={data.design?.label_text?.en?.footer || 'Tap at checkout.'}
+                  footerNote={data.design?.label_text?.en?.footer || '3 stamps to get a free coffee'}
                   memberName={customerDisplayName(data.customer)}
                   memberCode={data.card.member_code}
                   currentValue={currentValue}
@@ -529,16 +530,23 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
               </div>
 
               {/* 2. Exclusive Offer Banner Card matching screenshot */}
-              <div className="relative overflow-hidden rounded-[24px] border border-[#EDD9B5]/30 bg-[#102836] p-5 pm-shadow-black">
-                <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-20" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="none">
-                  <path d="M180 200 L400 30" stroke="#EDD9B5" strokeWidth="1" fill="none" />
-                  <path d="M220 0 L340 200" stroke="#EDD9B5" strokeWidth="0.8" fill="none" />
+              <div
+                className="relative overflow-hidden rounded-[24px] border border-[#EDD9B5]/40 p-5 pm-shadow-black"
+                style={{
+                  background: 'radial-gradient(120% 100% at 15% 20%, #143344 0%, #0D222F 60%, #0A1B26 100%)',
+                }}
+              >
+                <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="none">
+                  <path d="M 145 200 Q 245 108 400 22 L 400 200 Z" fill="#091B26" fillOpacity="0.62" />
+                  <path d="M 210 0 L 325 200" stroke="#EDD9B5" strokeOpacity="0.14" strokeWidth="1" fill="none" />
+                  <path d="M 275 0 L 118 200" stroke="#EDD9B5" strokeOpacity="0.11" strokeWidth="1" fill="none" />
+                  <path d="M 188 200 L 400 108" stroke="#EDD9B5" strokeOpacity="0.58" strokeWidth="1.2" fill="none" />
                 </svg>
                 <div className="relative z-10 flex items-center justify-between gap-4">
                   <div className="space-y-1.5">
-                    <div className="text-xs font-semibold text-[#EDD9B5]">Exclusive Offer</div>
+                    <div className="text-xs font-medium text-[#EDD9B5]">Exclusive Offer</div>
                     <div className="font-display text-3xl font-extrabold tracking-tight text-[#F7F4EC]">20% OFF</div>
-                    <div className="text-xs text-[#9DB3BF]">on your next coffee</div>
+                    <div className="text-xs text-[#E2ECEF]">on your next coffee</div>
                     <div className="pt-2">
                       <button
                         type="button"
@@ -557,12 +565,12 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
                   {/* Matte Dark Travel Coffee Cup SVG Illustration */}
                   <div className="shrink-0 pr-1">
                     <svg width="96" height="114" viewBox="0 0 96 114" fill="none" aria-hidden="true">
-                      <g transform="rotate(-11 48 57)">
-                        <ellipse cx="48" cy="18" rx="28" ry="6" fill="#3B4952" stroke="#9DB3BF" strokeOpacity="0.4" />
-                        <path d="M21 18 L27 94 C28 100 37 104 48 104 C59 104 68 100 69 94 L75 18 Z" fill="#182228" stroke="#EDD9B5" strokeOpacity="0.25" />
-                        <ellipse cx="48" cy="18" rx="26" ry="5" fill="#1F2B32" />
-                        <path d="M24 23 L72 23 L71 29 L25 29 Z" fill="#0E171D" />
-                        <path d="M48 48 L41 64 M48 48 L55 64 M43.5 59 L52.5 59" stroke="#EDD9B5" strokeWidth="2.2" strokeLinecap="round" />
+                      <g transform="rotate(-10 48 57)">
+                        <ellipse cx="48" cy="18" rx="28" ry="6" fill="#6B7880" stroke="#CBD3D8" strokeOpacity="0.45" />
+                        <path d="M21 18 L27 94 C28 100 37 104 48 104 C59 104 68 100 69 94 L75 18 Z" fill="#182026" stroke="#EDD9B5" strokeOpacity="0.22" />
+                        <ellipse cx="48" cy="18" rx="26" ry="5" fill="#2A343B" />
+                        <path d="M24 23 L72 23 L71 28 L25 28 Z" fill="#0E151A" />
+                        <path d="M48 48 L41 64 M48 48 L55 64 M43.5 59 L52.5 59" stroke="#EDD9B5" strokeOpacity="0.88" strokeWidth="2.1" strokeLinecap="round" />
                       </g>
                     </svg>
                   </div>
@@ -570,7 +578,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
               </div>
 
               {/* 3. Your Points Summary Card */}
-              <div className="flex items-center justify-between rounded-[24px] border border-[#EDD9B5]/25 bg-[#102836] px-5 py-4 pm-shadow-black">
+              <div className="flex items-center justify-between rounded-[24px] border border-[#EDD9B5]/14 bg-[#0B1F2B]/80 px-5 py-4 pm-shadow-black">
                 <div>
                   <div className="text-xs font-medium text-[#9DB3BF]">Your Points</div>
                   <div className="mt-0.5 font-display text-3xl font-extrabold tabular-nums text-[#F7F4EC]">
@@ -580,7 +588,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
                 <button
                   type="button"
                   onClick={() => setActiveTab('profile')}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#EDD9B5]/35 bg-[#0B1E29] px-4 py-2 text-xs font-semibold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#EDD9B5]/35 bg-transparent px-4 py-2 text-xs font-semibold text-[#F7F4EC] hover:border-[#EDD9B5] hover:bg-[#102836] cursor-pointer transition-colors"
                 >
                   <span>See details</span>
                   <ChevronRight className="h-3.5 w-3.5 text-[#EDD9B5]" />
@@ -830,11 +838,8 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
       </main>
 
       {/* Bottom 4-Tab Navigation Bar matching reference screenshot */}
-      <nav
-        aria-label="Member navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#EDD9B5]/20 bg-[#081822]/95 backdrop-blur-md"
-      >
-        <div className="mx-auto grid max-w-lg grid-cols-4 px-2 py-2">
+      <nav aria-label="Member navigation" className="fixed bottom-0 left-0 right-0 z-40 pointer-events-none">
+        <div className="pointer-events-auto mx-auto grid max-w-lg grid-cols-4 rounded-t-[24px] border-t border-x border-[#EDD9B5]/25 bg-[#07151E]/95 px-2 pt-2.5 pb-2 backdrop-blur-md">
           {[
             { id: 'home' as const, label: 'Home', icon: Home },
             { id: 'rewards' as const, label: 'Rewards', icon: Gift },
@@ -848,7 +853,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className="relative flex flex-col items-center gap-1 py-1.5 text-[11px] font-semibold cursor-pointer"
+                className="relative flex flex-col items-center gap-1 py-1 text-[11px] font-medium cursor-pointer"
               >
                 <Icon className={`h-5 w-5 transition-colors ${active ? 'text-[#EDD9B5]' : 'text-[#9DB3BF]'}`} />
                 <span className={active ? 'text-[#EDD9B5]' : 'text-[#9DB3BF]'}>{tab.label}</span>
@@ -856,7 +861,7 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
                   <motion.span
                     layoutId="customerTabUnderline"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="mt-0.5 h-[2px] w-10 rounded-full bg-[#EDD9B5]"
+                    className="mt-0.5 h-[2px] w-12 rounded-full bg-[#EDD9B5]"
                   />
                 )}
               </button>

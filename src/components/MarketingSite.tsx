@@ -546,6 +546,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                     >
                       {heroFrontCard === 'roast' ? (
                         <WalletPassPreview
+                          variant="app"
                           orgName="Roast & Crumb"
                           programName="Loyalty Card"
                           passLayout="stamp"
@@ -563,6 +564,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                         />
                       ) : (
                         <WalletPassPreview
+                          variant="app"
                           orgName="Form Pilates"
                           programName="10-Class Bundle"
                           passLayout="multipass"
@@ -572,7 +574,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                           fgColor="#F7F4EC"
                           labelColor="#9DB3BF"
                           headerLabel="SOHO STUDIO"
-                          stripPattern="grid"
+                          stripPattern="solid"
                           stampIcon="ticket"
                           currentValue={7}
                           targetValue={10}
@@ -583,38 +585,49 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                         />
                       )}
 
-                      {/* Exclusive Offer Banner with Coffee Tumbler */}
-                      <div className="relative overflow-hidden rounded-[20px] border border-[#EDD9B5]/30 bg-gradient-to-br from-[#102836] via-[#132F3F] to-[#0C202B] p-4">
-                        <div className="relative z-10 max-w-[68%]">
+                      {/* Exclusive Offer Banner with Diagonal Facets + Coffee Tumbler */}
+                      <div
+                        className="relative overflow-hidden rounded-[24px] border border-[#EDD9B5]/40 p-4 sm:p-5"
+                        style={{
+                          background: 'radial-gradient(120% 100% at 15% 20%, #143344 0%, #0D222F 60%, #0A1B26 100%)',
+                        }}
+                      >
+                        <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="none">
+                          <path d="M 145 200 Q 245 108 400 22 L 400 200 Z" fill="#091B26" fillOpacity="0.62" />
+                          <path d="M 210 0 L 325 200" stroke="#EDD9B5" strokeOpacity="0.14" strokeWidth="1" fill="none" />
+                          <path d="M 275 0 L 118 200" stroke="#EDD9B5" strokeOpacity="0.11" strokeWidth="1" fill="none" />
+                          <path d="M 188 200 L 400 108" stroke="#EDD9B5" strokeOpacity="0.58" strokeWidth="1.2" fill="none" />
+                        </svg>
+                        <div className="relative z-10 max-w-[66%]">
                           <div className="text-xs font-medium text-[#EDD9B5]">Exclusive Offer</div>
-                          <div className="mt-0.5 font-display text-2xl font-bold tracking-tight text-[#F7F4EC]">
+                          <div className="mt-0.5 font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#F7F4EC]">
                             20% OFF
                           </div>
                           <div className="text-xs text-[#E2ECEF]">on your next coffee</div>
                           <button
                             type="button"
                             onClick={() => setHeroOfferClaimed((v) => !v)}
-                            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#EDD9B5] px-4 py-1.5 text-xs font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer transition-colors"
+                            className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#EDD9B5] px-4 py-1.5 text-xs font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer transition-colors"
                           >
                             {heroOfferClaimed ? 'Offer Claimed ✓' : 'Claim Offer →'}
                           </button>
                         </div>
                         <svg
                           viewBox="0 0 110 130"
-                          className="pointer-events-none absolute -bottom-2 right-1 h-28 w-24 drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]"
+                          className="pointer-events-none absolute -bottom-2 right-2 h-28 w-24 drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]"
                           aria-hidden="true"
                         >
-                          <g transform="rotate(14 55 65)">
-                            <rect x="26" y="14" width="58" height="14" rx="5" fill="#9AA4AB" />
-                            <rect x="30" y="8" width="50" height="8" rx="3" fill="#CBD3D8" />
-                            <path d="M27 28 H83 L76 116 C75 121 71 124 66 124 H44 C39 124 35 121 34 116 Z" fill="#171C20" />
-                            <path d="M55 56 L46 76 H50 L55 65 L60 76 H64 Z" fill="#F7F4EC" opacity="0.9" />
+                          <g transform="rotate(-8 55 65)">
+                            <rect x="26" y="14" width="58" height="14" rx="5" fill="#7D878E" />
+                            <rect x="30" y="8" width="50" height="8" rx="3" fill="#B8C1C7" />
+                            <path d="M27 28 H83 L76 116 C75 121 71 124 66 124 H44 C39 124 35 121 34 116 Z" fill="#171C20" stroke="#EDD9B5" strokeOpacity="0.18" />
+                            <path d="M55 56 L46 76 H50 L55 65 L60 76 H64 Z" fill="#EDD9B5" opacity="0.9" />
                           </g>
                         </svg>
                       </div>
 
                       {/* Your Points card */}
-                      <div className="flex items-center justify-between rounded-[20px] border border-[#EDD9B5]/20 bg-[#102836]/90 px-4 py-3.5">
+                      <div className="flex items-center justify-between rounded-[24px] border border-[#EDD9B5]/14 bg-[#0B1F2B]/80 px-4 py-3.5">
                         <div>
                           <div className="text-xs font-medium text-[#9DB3BF]">Your Points</div>
                           <div className="mt-0.5 font-display text-2xl font-bold tabular-nums text-[#F7F4EC]">
@@ -624,7 +637,7 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                         <button
                           type="button"
                           onClick={() => onNavigate('card', { code: 'PM-RC-1042' })}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#EDD9B5]/35 bg-[#0C212C] px-3.5 py-1.5 text-xs font-medium text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full border border-[#EDD9B5]/35 bg-transparent px-3.5 py-1.5 text-xs font-medium text-[#F7F4EC] hover:border-[#EDD9B5] hover:bg-[#102836] cursor-pointer transition-colors"
                         >
                           See details <ChevronRight className="h-3.5 w-3.5 text-[#EDD9B5]" />
                         </button>
@@ -674,35 +687,38 @@ export const MarketingSite: React.FC<MarketingSiteProps> = ({ onNavigate }) => {
                 </AnimatePresence>
               </div>
 
-              {/* 4-tab mobile bottom bar */}
-              <div className="grid grid-cols-4 border-t border-[#EDD9B5]/20 bg-[#07141D] px-2 pt-2.5 pb-3">
-                {[
-                  { id: 'home', label: 'Home', icon: Home },
-                  { id: 'rewards', label: 'Rewards', icon: Gift },
-                  { id: 'offers', label: 'Offers', icon: Tag },
-                  { id: 'profile', label: 'Profile', icon: UserIcon },
-                ].map((t) => {
-                  const Icon = t.icon;
-                  const active = heroPhoneTab === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setHeroPhoneTab(t.id as 'home' | 'rewards' | 'offers' | 'profile')}
-                      className={`flex flex-col items-center gap-1 pb-1 text-[11px] font-medium cursor-pointer transition-colors ${
-                        active ? 'text-[#EDD9B5]' : 'text-[#9DB3BF] hover:text-[#F7F4EC]'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                      <span>{t.label}</span>
-                      <span
-                        className={`mt-0.5 h-[2px] w-8 rounded-full transition-opacity ${
-                          active ? 'bg-[#EDD9B5] opacity-100' : 'opacity-0'
+              {/* 4-tab mobile bottom bar with curved hairline top edge */}
+              <div className="rounded-t-[24px] border-t border-[#EDD9B5]/25 bg-[#07151E]/95 px-2 pt-3 pb-2.5">
+                <div className="grid grid-cols-4">
+                  {[
+                    { id: 'home', label: 'Home', icon: Home },
+                    { id: 'rewards', label: 'Rewards', icon: Gift },
+                    { id: 'offers', label: 'Offers', icon: Tag },
+                    { id: 'profile', label: 'Profile', icon: UserIcon },
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    const active = heroPhoneTab === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setHeroPhoneTab(t.id as 'home' | 'rewards' | 'offers' | 'profile')}
+                        className={`flex flex-col items-center gap-1 pb-1 text-[11px] font-medium cursor-pointer transition-colors ${
+                          active ? 'text-[#EDD9B5]' : 'text-[#9DB3BF] hover:text-[#F7F4EC]'
                         }`}
-                      />
-                    </button>
-                  );
-                })}
+                      >
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                        <span>{t.label}</span>
+                        <span
+                          className={`mt-0.5 h-[2px] w-11 rounded-full transition-opacity ${
+                            active ? 'bg-[#EDD9B5] opacity-100' : 'opacity-0'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="mx-auto mt-1.5 h-1 w-28 rounded-full bg-[#F7F4EC]/90" />
               </div>
             </div>
           </motion.div>
