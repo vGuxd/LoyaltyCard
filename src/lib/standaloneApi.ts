@@ -1221,13 +1221,13 @@ async function handleStandaloneApi(urlStr: string, init?: RequestInit): Promise<
 let installed = false;
 
 export function installStandaloneApiFallback(): void {
-  if (installed || typeof window === 'undefined') return;
+  if (installed || typeof window === 'undefined' || typeof window.fetch !== 'function') return;
   installed = true;
 
   const nativeFetch = window.fetch.bind(window);
   const isFileProtocol = window.location.protocol === 'file:';
 
-  window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+  const wrappedFetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
     let isApiCall = rawUrl.startsWith('/api/');
     if (!isApiCall && rawUrl.includes('://')) {
@@ -1257,4 +1257,14 @@ export function installStandaloneApiFallback(): void {
       return handleStandaloneApi(rawUrl, init);
     }
   };
+
+  try {
+    Object.defineProperty(window, 'fetch', {
+      value: wrappedFetch,
+      configurable: true,
+      writable: true,
+    });
+  } catch {
+    // Ignore if environment freezes Window.fetch as non-configurable
+  }
 }
