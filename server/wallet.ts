@@ -16,8 +16,8 @@ export async function generateQrDataUrl(text: string): Promise<string> {
     width: 320,
     margin: 2,
     color: {
-      dark: '#0B0B0B',
-      light: '#FAF4F2',
+      dark: '#081822',
+      light: '#F7F4EC',
     },
   });
 }
@@ -27,8 +27,8 @@ export async function generateQrSvg(text: string): Promise<string> {
     type: 'svg',
     margin: 1,
     color: {
-      dark: '#0B0B0B',
-      light: '#FAF4F2',
+      dark: '#081822',
+      light: '#F7F4EC',
     },
   });
 }
@@ -75,9 +75,9 @@ export function buildApplePassPayload(
     teamIdentifier,
     organizationName: org.name,
     description: `${org.name} — ${program.name}`,
-    backgroundColor: design?.background_color || '#0B0B0B',
-    foregroundColor: design?.foreground_color || '#FAF4F2',
-    labelColor: design?.label_color || '#C9A9AC',
+    backgroundColor: design?.background_color || '#102836',
+    foregroundColor: design?.foreground_color || '#F7F4EC',
+    labelColor: design?.label_color || '#9DB3BF',
     logoText: design?.label_text?.['en']?.['logo'] || org.name,
     webServiceURL: `${appUrl}/api/wallet/apple`,
     authenticationToken:
@@ -190,7 +190,7 @@ export function buildGoogleWalletObject(
     state: card.status === 'active' ? 'ACTIVE' : 'INACTIVE',
     accountId: card.member_code,
     accountName: memberName,
-    hexBackgroundColor: design?.background_color || '#8E1B24',
+    hexBackgroundColor: design?.background_color || '#102836',
     loyaltyPoints: {
       label: loyaltyPointsLabel,
       balance: {

@@ -70,38 +70,39 @@ export async function exportQrPosterPng(options: {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Solid obsidian black frame (no gradients)
-  ctx.fillStyle = '#0B0B0B';
+  // Deep midnight navy frame
+  ctx.fillStyle = '#081822';
   ctx.fillRect(0, 0, width, height);
 
-  // Elegant crimson card container
+  // Midnight slate card container with champagne border
   const pad = 80;
   const cardX = pad;
   const cardY = options.variant === 'story' ? 180 : 100;
   const cardW = width - pad * 2;
   const cardH = height - cardY - pad;
 
-  ctx.fillStyle = '#8E1B24';
+  ctx.fillStyle = '#102836';
   ctx.beginPath();
   ctx.roundRect(cardX, cardY, cardW, cardH, 40);
   ctx.fill();
 
-  ctx.strokeStyle = '#FAF4F2';
+  ctx.strokeStyle = '#EDD9B5';
   ctx.lineWidth = 4;
   ctx.stroke();
 
   // Business name
-  ctx.fillStyle = '#FAF4F2';
+  ctx.fillStyle = '#EDD9B5';
   ctx.font = '700 42px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(options.businessName.toUpperCase(), width / 2, cardY + 110);
 
   // Headline
+  ctx.fillStyle = '#F7F4EC';
   ctx.font = '800 66px sans-serif';
   ctx.fillText(options.headline, width / 2, cardY + 220, cardW - 120);
 
   // Subline
-  ctx.fillStyle = '#C9A9AC';
+  ctx.fillStyle = '#9DB3BF';
   ctx.font = '500 30px sans-serif';
   ctx.fillText(options.subline, width / 2, cardY + 290, cardW - 140);
 
@@ -111,26 +112,26 @@ export async function exportQrPosterPng(options: {
   await QRCode.toCanvas(qrCanvas, options.joinUrl, {
     width: qrSize,
     margin: 2,
-    color: { dark: '#0B0B0B', light: '#FAF4F2' },
+    color: { dark: '#081822', light: '#F7F4EC' },
   });
 
   const qrBoxX = (width - qrSize - 60) / 2;
   const qrBoxY = cardY + 370;
-  ctx.fillStyle = '#FAF4F2';
+  ctx.fillStyle = '#F7F4EC';
   ctx.beginPath();
   ctx.roundRect(qrBoxX, qrBoxY, qrSize + 60, qrSize + 60, 28);
   ctx.fill();
-  ctx.strokeStyle = '#0B0B0B';
+  ctx.strokeStyle = '#EDD9B5';
   ctx.lineWidth = 6;
   ctx.stroke();
   ctx.drawImage(qrCanvas, qrBoxX + 30, qrBoxY + 30, qrSize, qrSize);
 
   // Steps footer
-  ctx.fillStyle = '#FAF4F2';
+  ctx.fillStyle = '#EDD9B5';
   ctx.font = '700 30px sans-serif';
   ctx.fillText('1. SCAN   ·   2. SAVE TO WALLET   ·   3. COLLECT', width / 2, qrBoxY + qrSize + 150);
 
-  ctx.fillStyle = '#C9A9AC';
+  ctx.fillStyle = '#9DB3BF';
   ctx.font = '500 24px monospace';
   ctx.fillText('APPLE WALLET & GOOGLE WALLET · NO APP REQUIRED', width / 2, qrBoxY + qrSize + 205);
 
@@ -149,7 +150,7 @@ export async function exportQrPosterPrintPdf(options: {
   const qrDataUrl = await QRCode.toDataURL(options.joinUrl, {
     width: 480,
     margin: 2,
-    color: { dark: '#0B0B0B', light: '#FAF4F2' },
+    color: { dark: '#081822', light: '#F7F4EC' },
   });
 
   const html = `<!doctype html>
@@ -159,15 +160,15 @@ export async function exportQrPosterPrintPdf(options: {
   <title>${escapeHtml(options.businessName)} — Counter QR Poster</title>
   <style>
     @page { size: A4 portrait; margin: 18mm; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0B0B0B; color: #FAF4F2; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-    .card { background: #8E1B24; border-radius: 28px; padding: 48px 40px; width: 100%; max-width: 560px; text-align: center; border: 2px solid #FAF4F2; }
-    .org { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; color: #FAF4F2; }
-    h1 { font-size: 38px; line-height: 1.08; margin: 0 0 12px; letter-spacing: -0.03em; color: #FAF4F2; }
-    p { font-size: 16px; color: #C9A9AC; margin: 0 0 32px; }
-    .qr { display: inline-block; padding: 18px; border: 3px solid #0B0B0B; border-radius: 20px; background: #FAF4F2; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #081822; color: #F7F4EC; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .card { background: #102836; border-radius: 28px; padding: 48px 40px; width: 100%; max-width: 560px; text-align: center; border: 2px solid #EDD9B5; }
+    .org { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; color: #EDD9B5; }
+    h1 { font-size: 38px; line-height: 1.08; margin: 0 0 12px; letter-spacing: -0.03em; color: #F7F4EC; }
+    p { font-size: 16px; color: #9DB3BF; margin: 0 0 32px; }
+    .qr { display: inline-block; padding: 18px; border: 3px solid #EDD9B5; border-radius: 20px; background: #F7F4EC; }
     .qr img { width: 260px; height: 260px; display: block; }
-    .steps { margin-top: 28px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; color: #FAF4F2; }
-    .foot { margin-top: 8px; font-size: 12px; color: #C9A9AC; font-family: monospace; }
+    .steps { margin-top: 28px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; color: #EDD9B5; }
+    .foot { margin-top: 8px; font-size: 12px; color: #9DB3BF; font-family: monospace; }
   </style>
 </head>
 <body>

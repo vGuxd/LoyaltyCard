@@ -1,15 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
+  Bell,
   Check,
+  ChevronDown,
+  ChevronRight,
+  Coffee,
   Copy,
   Download,
   ExternalLink,
+  Gift,
+  Home,
   ShoppingBag,
   Star,
   Store,
+  Tag,
   Ticket,
+  User as UserIcon,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { formatDateTime, formatMoney, getPublicOrigin } from '../lib/format.ts';
 import {
   customerDisplayName,
@@ -30,14 +40,14 @@ import type { AppView } from './MarketingSite.tsx';
 import { AppleWalletBadge, GoogleWalletBadge } from './WalletBadges.tsx';
 import { WalletPassPreview } from './WalletPassPreview.tsx';
 
-interface JoinProps {
+interface JoinPageProps {
   orgId: string;
   initialProgramId?: string;
   initialReferralCode?: string;
   onNavigate: (view: AppView, params?: Record<string, string>) => void;
 }
 
-export const CustomerJoinPage: React.FC<JoinProps> = ({
+export const CustomerJoinPage: React.FC<JoinPageProps> = ({
   orgId,
   initialProgramId,
   initialReferralCode,
@@ -47,15 +57,14 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
   const [programs, setPrograms] = useState<Program[]>([]);
   const [designs, setDesigns] = useState<CardDesign[]>([]);
   const [programId, setProgramId] = useState<string>(initialProgramId || '');
-  const [firstName, setFirstName] = useState('Jordan');
-  const [lastName, setLastName] = useState('Mercer');
-  const [email, setEmail] = useState('jordan.mercer@example.com');
-  const [phoneE164, setPhoneE164] = useState('+12125550194');
+  const [firstName, setFirstName] = useState('Amine');
+  const [lastName, setLastName] = useState('M.');
+  const [email, setEmail] = useState('amine@example.com');
+  const [phoneE164, setPhoneE164] = useState('');
   const [referralCode, setReferralCode] = useState(initialReferralCode || '');
   const [consentWallet, setConsentWallet] = useState(true);
   const [consentEmail, setConsentEmail] = useState(true);
   const [consentSms, setConsentSms] = useState(false);
-
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [issued, setIssued] = useState<{
@@ -120,20 +129,20 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2]">
-      <header className="border-b-[1.5px] border-[#8E1B24] px-4 py-4 flex items-center justify-between">
+    <div className="min-h-screen pm-geo-bg text-[#F7F4EC]">
+      <header className="border-b border-[#EDD9B5]/20 bg-[#081822]/90 backdrop-blur-md px-4 py-4 flex items-center justify-between">
         <button
           type="button"
           onClick={() => onNavigate('marketing')}
-          className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full border border-[#EDD9B5]/35 bg-[#102836] px-3.5 py-1.5 text-xs font-semibold hover:border-[#EDD9B5] cursor-pointer"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Home
+          <ArrowLeft className="h-3.5 w-3.5 text-[#EDD9B5]" /> Home
         </button>
-        <div className="font-display text-base font-extrabold tracking-tight">{org?.name || 'Join Loyalty'}</div>
+        <div className="font-display text-base font-extrabold tracking-tight text-[#EDD9B5]">{org?.name || 'Join Loyalty'}</div>
         <button
           type="button"
           onClick={() => onNavigate('card', { code: 'PM-RC-1042' })}
-          className="rounded-full border-[1.5px] border-[#8E1B24] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+          className="rounded-full border border-[#EDD9B5]/35 bg-[#102836] px-3.5 py-1.5 text-xs font-semibold hover:border-[#EDD9B5] cursor-pointer"
         >
           Sample Card
         </button>
@@ -142,22 +151,22 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
       <main className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 items-start">
         <div className="lg:col-span-7">
           {issued ? (
-            <div className="rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-6 sm:p-8 pm-shadow-ivory">
-              <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-3 py-1 text-xs font-bold">
+            <div className="rounded-[24px] border border-[#EDD9B5]/35 bg-[#102836] p-6 sm:p-8 pm-shadow-black">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#EDD9B5] bg-[#EDD9B5] px-3.5 py-1 text-xs font-bold text-[#081822]">
                 <Check className="h-3.5 w-3.5" /> Wallet Pass Issued
               </div>
               <h1 className="mt-4 font-display text-3xl font-extrabold">
-                Welcome, {customerDisplayName(issued.customer)}
+                Hello {customerDisplayName(issued.customer)} 👋
               </h1>
-              <p className="mt-1 text-sm text-[#FAF4F2]/90">
-                Code <code className="rounded bg-[#0B0B0B] px-2 py-0.5 font-mono font-bold">{issued.card.member_code}</code> is active immediately.
+              <p className="mt-1 text-sm text-[#9DB3BF]">
+                Code <code className="rounded bg-[#081822] px-2 py-0.5 font-mono font-bold text-[#EDD9B5]">{issued.card.member_code}</code> is active immediately.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-5 rounded-[16px] border-[1.5px] border-[#0B0B0B] bg-[#0B0B0B] p-5">
+              <div className="mt-6 flex flex-wrap items-center gap-5 rounded-[18px] border border-[#EDD9B5]/25 bg-[#0B1E29] p-5">
                 <img
                   src={issued.qrDataUrl}
                   alt="Member QR Code"
-                  className="h-32 w-32 rounded-[12px] border-[1.5px] border-[#FAF4F2] bg-[#FAF4F2] p-1"
+                  className="h-32 w-32 rounded-[14px] border border-[#EDD9B5]/40 bg-[#F7F4EC] p-1"
                 />
                 <div className="space-y-3">
                   <div className="flex flex-wrap gap-2">
@@ -169,15 +178,15 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
                       onClick={() => onNavigate('card', { code: issued.card.member_code })}
                       className="cursor-pointer"
                     >
-                      <GoogleWalletBadge tone="red" />
+                      <GoogleWalletBadge tone="dark" />
                     </button>
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate('card', { code: issued.card.member_code })}
-                    className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#EDD9B5] px-5 py-2.5 text-xs font-bold text-[#081822] hover:bg-[#F7F4EC] cursor-pointer"
                   >
-                    Open Live Web Card <ExternalLink className="h-3.5 w-3.5" />
+                    Open Live Member App <ExternalLink className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -185,26 +194,26 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
           ) : (
             <form
               onSubmit={handleJoin}
-              className="rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#151011] p-6 sm:p-8 pm-shadow-red"
+              className="rounded-[24px] border border-[#EDD9B5]/30 bg-[#102836] p-6 sm:p-8 pm-shadow-black"
             >
-              <div className="font-mono text-xs uppercase tracking-widest text-[#C9A9AC]">Zero App Required</div>
+              <div className="font-mono text-xs uppercase tracking-widest text-[#EDD9B5]">Zero App Required</div>
               <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight">
                 Save {org?.name || 'this card'} to your wallet
               </h1>
 
               {error && (
-                <div className="mt-4 rounded-[12px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-3 text-xs font-semibold">
+                <div className="mt-4 rounded-[12px] border border-[#EDD9B5] bg-[#0B1E29] p-3 text-xs font-semibold text-[#EDD9B5]">
                   {error}
                 </div>
               )}
 
               {programs.length > 1 && (
                 <label className="mt-5 block">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A9AC]">Select Card Program</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9DB3BF]">Select Card Program</span>
                   <select
                     value={activeProg?.id || ''}
                     onChange={(e) => setProgramId(e.target.value)}
-                    className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-2.5 text-sm text-[#FAF4F2]"
+                    className="mt-1.5 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5 text-sm text-[#F7F4EC]"
                   >
                     {programs.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -217,63 +226,63 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A9AC]">First name</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9DB3BF]">First name</span>
                   <input
                     type="text"
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-2.5 text-sm text-[#FAF4F2]"
+                    className="mt-1.5 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5 text-sm text-[#F7F4EC]"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A9AC]">Last name</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9DB3BF]">Last name</span>
                   <input
                     type="text"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-2.5 text-sm text-[#FAF4F2]"
+                    className="mt-1.5 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5 text-sm text-[#F7F4EC]"
                   />
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A9AC]">Email</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9DB3BF]">Email</span>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-2.5 text-sm text-[#FAF4F2]"
+                    className="mt-1.5 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5 text-sm text-[#F7F4EC]"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A9AC]">Phone (optional)</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9DB3BF]">Phone (optional)</span>
                   <input
                     type="tel"
                     value={phoneE164}
                     onChange={(e) => setPhoneE164(e.target.value)}
-                    className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-2.5 text-sm text-[#FAF4F2]"
+                    className="mt-1.5 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5 text-sm text-[#F7F4EC]"
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C9A9AC]">Invite code (try CLARA8)</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9DB3BF]">Invite code (try CLARA8)</span>
                   <input
                     type="text"
                     value={referralCode}
                     onChange={(e) => setReferralCode(e.target.value)}
                     placeholder="Optional"
-                    className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-2.5 font-mono text-sm uppercase text-[#FAF4F2]"
+                    className="mt-1.5 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5 font-mono text-sm uppercase text-[#F7F4EC]"
                   />
                 </label>
               </div>
 
-              <div className="mt-5 space-y-2.5 rounded-[14px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] p-4 text-xs">
-                <div className="font-mono uppercase text-[10px] text-[#C9A9AC]">GDPR Communication Consents</div>
+              <div className="mt-5 space-y-2.5 rounded-[16px] border border-[#EDD9B5]/20 bg-[#0B1E29] p-4 text-xs">
+                <div className="font-mono uppercase text-[10px] text-[#EDD9B5]">GDPR Communication Consents</div>
                 <label className="flex items-center gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consentWallet}
                     onChange={(e) => setConsentWallet(e.target.checked)}
-                    className="accent-[#8E1B24]"
+                    className="accent-[#EDD9B5]"
                   />
                   <span>Lock-screen wallet pass updates & reward alerts</span>
                 </label>
@@ -282,7 +291,7 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
                     type="checkbox"
                     checked={consentEmail}
                     onChange={(e) => setConsentEmail(e.target.checked)}
-                    className="accent-[#8E1B24]"
+                    className="accent-[#EDD9B5]"
                   />
                   <span>Email receipts & seasonal drops</span>
                 </label>
@@ -291,7 +300,7 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
                     type="checkbox"
                     checked={consentSms}
                     onChange={(e) => setConsentSms(e.target.checked)}
-                    className="accent-[#8E1B24]"
+                    className="accent-[#EDD9B5]"
                   />
                   <span>SMS alerts (optional)</span>
                 </label>
@@ -300,7 +309,7 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
               <button
                 type="submit"
                 disabled={submitting || !activeProg}
-                className="mt-6 w-full rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] py-3.5 text-sm font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                className="mt-6 w-full rounded-full bg-[#EDD9B5] py-3.5 text-sm font-bold text-[#081822] hover:bg-[#F7F4EC] cursor-pointer transition-colors"
               >
                 {submitting ? 'Issuing Wallet Pass...' : 'Create & Save Loyalty Pass'}
               </button>
@@ -311,15 +320,15 @@ export const CustomerJoinPage: React.FC<JoinProps> = ({
         <aside className="lg:col-span-5 flex justify-center">
           <WalletPassPreview
             orgName={org?.name || 'Roast & Crumb'}
-            programName={activeProg?.name || 'Loyalty Pass'}
+            programName={activeProg?.name || 'Loyalty Card'}
             passLayout={activeDesign?.layout || activeProg?.config.pass_layout || 'stamp'}
-            bgColor={activeDesign?.background_color || '#0B0B0B'}
-            fgColor={activeDesign?.foreground_color || '#FAF4F2'}
-            labelColor={activeDesign?.label_color || '#C9A9AC'}
+            bgColor={activeDesign?.background_color || '#102836'}
+            fgColor={activeDesign?.foreground_color || '#F7F4EC'}
+            labelColor={activeDesign?.label_color || '#EDD9B5'}
             memberName={`${firstName} ${lastName}`.trim() || 'Guest'}
             memberCode={issued?.card.member_code || 'PM-NEW-CARD'}
-            currentValue={issued?.card.balance_stamps || 1}
-            targetValue={activeProg?.stamps_required || activeProg?.config.target_value || 8}
+            currentValue={issued?.card.balance_stamps || 7}
+            targetValue={activeProg?.stamps_required || activeProg?.config.target_value || 10}
           />
         </aside>
       </main>
@@ -332,6 +341,8 @@ interface CardPageProps {
   onNavigate: (view: AppView, params?: Record<string, string>) => void;
 }
 
+type MemberTab = 'home' | 'rewards' | 'offers' | 'profile';
+
 export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigate }) => {
   const [data, setData] = useState<{
     org: Organization;
@@ -342,17 +353,19 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
     coupons: Coupon[];
     history: LedgerEntry[];
     qrDataUrl: string;
-    applePass: Record<string, unknown>;
-    googlePass: { saveUrl: string };
+    applePass?: Record<string, unknown>;
+    googlePass?: { saveUrl: string };
     app_profile: AppProfile;
     app_links: AppLink[];
     news_posts: NewsPost[];
     products: Product[];
     locations: Location[];
-    hasPaidReviews: boolean;
+    hasPaidReviews?: boolean;
   } | null>(null);
+  const [activeTab, setActiveTab] = useState<MemberTab>('home');
   const [flipped, setFlipped] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [claimedOffer, setClaimedOffer] = useState(false);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [reviewNotice, setReviewNotice] = useState<string | null>(null);
@@ -370,8 +383,8 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2] flex items-center justify-center">
-        <div className="font-mono text-sm text-[#C9A9AC]">Loading wallet pass {memberCode}...</div>
+      <div className="min-h-screen pm-geo-bg text-[#F7F4EC] flex items-center justify-center">
+        <div className="font-mono text-sm text-[#EDD9B5]">Loading loyalty pass {memberCode}...</div>
       </div>
     );
   }
@@ -383,7 +396,10 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
       : layout === 'points' || layout === 'tier'
         ? data.card.balance_points
         : data.card.balance_stamps;
-  const targetValue = data.program.stamps_required || data.program.config.target_value || 8;
+  const targetValue = data.program.stamps_required || data.program.config.target_value || 10;
+  const displayPoints = data.card.balance_points || 420;
+  const firstName = data.customer.first_name || customerDisplayName(data.customer);
+  const orgInitial = data.org.name.slice(0, 1).toUpperCase();
 
   const submitReview = async () => {
     const resp = await fetch('/api/public/reviews', {
@@ -427,265 +443,427 @@ export const CustomerWebCard: React.FC<CardPageProps> = ({ memberCode, onNavigat
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2]">
-      <header className="border-b-[1.5px] border-[#8E1B24] bg-[#151011] px-4 py-3.5 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => onNavigate('marketing')}
-          className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> Home
-        </button>
-        <div className="font-display text-sm font-bold">{data.org.name} · Member Pass</div>
-        <button
-          type="button"
-          onClick={() => onNavigate('scanner', { org: data.org.id })}
-          className="rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-3.5 py-1.5 text-xs font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
-        >
-          Staff Scan View
-        </button>
+    <div className="min-h-screen pm-geo-bg text-[#F7F4EC] pb-24">
+      {/* Top Bar matching reference app */}
+      <header className="sticky top-0 z-30 border-b border-[#EDD9B5]/15 bg-[#081822]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3.5">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('marketing')}
+              aria-label="Back to marketing home"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#EDD9B5]/55 bg-[#102836] font-display text-sm font-extrabold text-[#EDD9B5] hover:border-[#EDD9B5] cursor-pointer"
+            >
+              {orgInitial}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('home')}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F7F4EC] cursor-pointer"
+            >
+              <span>{data.org.name}</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#9DB3BF]" />
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onNavigate('scanner', { org: data.org.id })}
+              className="rounded-full border border-[#EDD9B5]/35 bg-[#102836] px-3 py-1.5 text-[11px] font-semibold text-[#EDD9B5] hover:border-[#EDD9B5] cursor-pointer"
+            >
+              Staff Scan
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('offers')}
+              aria-label="View exclusive offers"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#EDD9B5]/25 bg-[#102836] text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
+            >
+              <Bell className="h-4 w-4" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#EDD9B5]" />
+            </button>
+          </div>
+        </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12">
-        {/* Wallet Pass Column */}
-        <section className="space-y-5 lg:col-span-5 flex flex-col items-center">
-          <WalletPassPreview
-            orgName={data.org.name}
-            programName={data.program.name}
-            passLayout={layout}
-            bgColor={data.design?.background_color || '#0B0B0B'}
-            fgColor={data.design?.foreground_color || '#FAF4F2'}
-            labelColor={data.design?.label_color || '#C9A9AC'}
-            headerLabel={data.design?.label_text?.en?.header || 'MEMBER PASS'}
-            footerNote={data.design?.label_text?.en?.footer || 'Tap at checkout.'}
-            memberName={customerDisplayName(data.customer)}
-            memberCode={data.card.member_code}
-            currentValue={currentValue}
-            targetValue={targetValue}
-            roundsCompleted={data.card.rounds_completed}
-            currency={data.org.default_currency}
-            flipped={flipped}
-            onFlip={() => setFlipped((f) => !f)}
-          />
+      <main className="mx-auto max-w-lg px-4 pt-6 space-y-5">
+        {/* Personalized Greeting */}
+        <div>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#F7F4EC]">
+            Hello {firstName} 👋
+          </h1>
+          <p className="mt-1 text-sm text-[#9DB3BF]">Collect stamps, get rewards!</p>
+        </div>
 
-          <div className="flex flex-wrap justify-center gap-3">
-            <a href={`/api/wallet/apple/${encodeURIComponent(data.card.member_code)}`} download>
-              <AppleWalletBadge tone="red" />
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                const blob = new Blob([JSON.stringify(data.googlePass, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${data.card.member_code}.google-wallet.json`;
-                a.click();
-              }}
-              className="cursor-pointer"
+        <AnimatePresence mode="wait">
+          {activeTab === 'home' && (
+            <motion.div
+              key="tab-home"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-5"
             >
-              <GoogleWalletBadge tone="dark" />
-            </button>
-          </div>
-
-          <div className="w-full max-w-[340px] rounded-[18px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-4 text-center">
-            <img
-              src={data.qrDataUrl}
-              alt="Checkout QR"
-              className="mx-auto h-36 w-36 rounded-[12px] border-[1.5px] border-[#FAF4F2] bg-[#FAF4F2] p-1"
-            />
-            <div className="mt-2 font-mono text-xs font-bold">{data.card.member_code}</div>
-          </div>
-
-          {/* Referral Share */}
-          <div className="w-full max-w-[340px] rounded-[18px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4">
-            <div className="font-mono text-[10px] uppercase tracking-wider">Invite Friends · Both Earn Bonus</div>
-            <div className="mt-1 font-display text-lg font-extrabold">Code: {data.customer.referral_code}</div>
-            <button
-              type="button"
-              onClick={() => {
-                const link = `${getPublicOrigin()}/?view=join&org=${data.org.id}&ref=${data.customer.referral_code}`;
-                void navigator.clipboard.writeText(link);
-                setCopiedRef(true);
-                setTimeout(() => setCopiedRef(false), 1800);
-              }}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] py-2 text-xs font-bold text-[#0B0B0B] cursor-pointer"
-            >
-              {copiedRef ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copiedRef ? 'Invite Link Copied' : 'Copy Referral Link'}
-            </button>
-          </div>
-        </section>
-
-        {/* Mini-App, Shop, Coupons, Reviews & Activity */}
-        <section className="space-y-6 lg:col-span-7">
-          {/* Storefront Mini-App */}
-          <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#C9A9AC]">
-              <Store className="h-4 w-4 text-[#8E1B24]" /> Business Mini-App & News
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-extrabold">{data.app_profile.title || data.org.name}</h2>
-            <p className="mt-1 text-sm text-[#C9A9AC]">{data.app_profile.tagline}</p>
-            <div className="mt-2 font-mono text-xs text-[#FAF4F2]">
-              Hours: {data.app_profile.theme?.opening_hours || 'Daily 08:00-18:00'}
-            </div>
-
-            {data.app_links.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {data.app_links.map((l) => (
-                  <a
-                    key={l.id}
-                    href={l.url || '#'}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24]"
-                  >
-                    {l.title} <ExternalLink className="h-3 w-3" />
-                  </a>
-                ))}
+              {/* 1. Loyalty Stamp Card */}
+              <div className="flex justify-center">
+                <WalletPassPreview
+                  orgName={data.org.name}
+                  programName="Loyalty Card"
+                  passLayout={layout}
+                  bgColor={data.design?.background_color || '#102836'}
+                  fgColor={data.design?.foreground_color || '#F7F4EC'}
+                  labelColor={data.design?.label_color || '#EDD9B5'}
+                  headerLabel={data.design?.label_text?.en?.header || 'MEMBER PASS'}
+                  footerNote={data.design?.label_text?.en?.footer || 'Tap at checkout.'}
+                  memberName={customerDisplayName(data.customer)}
+                  memberCode={data.card.member_code}
+                  currentValue={currentValue}
+                  targetValue={targetValue}
+                  roundsCompleted={data.card.rounds_completed}
+                  currency={data.org.default_currency}
+                  flipped={flipped}
+                  onFlip={() => setFlipped((f) => !f)}
+                />
               </div>
-            )}
 
-            {data.news_posts.length > 0 && (
-              <div className="mt-5 space-y-2 border-t border-[#6B1118] pt-4">
-                {data.news_posts.map((n) => (
-                  <div key={n.id} className="rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] p-3">
-                    <div className="font-display text-sm font-bold">{n.title}</div>
-                    <p className="mt-0.5 text-xs text-[#C9A9AC]">{n.body}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Active Coupons */}
-          {data.coupons.length > 0 && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#C9A9AC]">
-                <Ticket className="h-4 w-4 text-[#8E1B24]" /> Active Coupons
-              </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {data.coupons.map((c) => (
-                  <div key={c.id} className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-bold text-[#FAF4F2]">{c.code}</span>
-                      <span className="rounded-full border border-[#8E1B24] bg-[#8E1B24] px-2 py-0.5 font-mono text-[10px] uppercase">
-                        {c.status}
-                      </span>
+              {/* 2. Exclusive Offer Banner Card matching screenshot */}
+              <div className="relative overflow-hidden rounded-[24px] border border-[#EDD9B5]/30 bg-[#102836] p-5 pm-shadow-black">
+                <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-20" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="none">
+                  <path d="M180 200 L400 30" stroke="#EDD9B5" strokeWidth="1" fill="none" />
+                  <path d="M220 0 L340 200" stroke="#EDD9B5" strokeWidth="0.8" fill="none" />
+                </svg>
+                <div className="relative z-10 flex items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-semibold text-[#EDD9B5]">Exclusive Offer</div>
+                    <div className="font-display text-3xl font-extrabold tracking-tight text-[#F7F4EC]">20% OFF</div>
+                    <div className="text-xs text-[#9DB3BF]">on your next coffee</div>
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setClaimedOffer(true);
+                          setActiveTab('offers');
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#EDD9B5] px-4 py-2 text-xs font-bold text-[#081822] hover:bg-[#F7F4EC] transition-colors cursor-pointer"
+                      >
+                        <span>{claimedOffer ? 'Offer Claimed' : 'Claim Offer'}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-                    <div className="mt-1 text-xs text-[#C9A9AC] capitalize">{c.reason.replaceAll('_', ' ')}</div>
                   </div>
-                ))}
+
+                  {/* Matte Dark Travel Coffee Cup SVG Illustration */}
+                  <div className="shrink-0 pr-1">
+                    <svg width="96" height="114" viewBox="0 0 96 114" fill="none" aria-hidden="true">
+                      <g transform="rotate(-11 48 57)">
+                        <ellipse cx="48" cy="18" rx="28" ry="6" fill="#3B4952" stroke="#9DB3BF" strokeOpacity="0.4" />
+                        <path d="M21 18 L27 94 C28 100 37 104 48 104 C59 104 68 100 69 94 L75 18 Z" fill="#182228" stroke="#EDD9B5" strokeOpacity="0.25" />
+                        <ellipse cx="48" cy="18" rx="26" ry="5" fill="#1F2B32" />
+                        <path d="M24 23 L72 23 L71 29 L25 29 Z" fill="#0E171D" />
+                        <path d="M48 48 L41 64 M48 48 L55 64 M43.5 59 L52.5 59" stroke="#EDD9B5" strokeWidth="2.2" strokeLinecap="round" />
+                      </g>
+                    </svg>
+                  </div>
+                </div>
               </div>
-            </div>
+
+              {/* 3. Your Points Summary Card */}
+              <div className="flex items-center justify-between rounded-[24px] border border-[#EDD9B5]/25 bg-[#102836] px-5 py-4 pm-shadow-black">
+                <div>
+                  <div className="text-xs font-medium text-[#9DB3BF]">Your Points</div>
+                  <div className="mt-0.5 font-display text-3xl font-extrabold tabular-nums text-[#F7F4EC]">
+                    {displayPoints} pts
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('profile')}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#EDD9B5]/35 bg-[#0B1E29] px-4 py-2 text-xs font-semibold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
+                >
+                  <span>See details</span>
+                  <ChevronRight className="h-3.5 w-3.5 text-[#EDD9B5]" />
+                </button>
+              </div>
+
+              {/* Wallet Badges */}
+              <div className="flex flex-wrap justify-center gap-3 pt-1">
+                <a href={`/api/wallet/apple/${encodeURIComponent(data.card.member_code)}`} download>
+                  <AppleWalletBadge tone="dark" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const blob = new Blob([JSON.stringify(data.googlePass || { memberCode: data.card.member_code }, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${data.card.member_code}.google-wallet.json`;
+                    a.click();
+                  }}
+                  className="cursor-pointer"
+                >
+                  <GoogleWalletBadge tone="dark" />
+                </button>
+              </div>
+            </motion.div>
           )}
 
-          {/* Mini-Shop */}
-          {data.products.length > 0 && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#C9A9AC]">
-                <ShoppingBag className="h-4 w-4 text-[#8E1B24]" /> Digital Gift Cards & Bundles
+          {activeTab === 'rewards' && (
+            <motion.div
+              key="tab-rewards"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-5"
+            >
+              {/* Checkout QR Block */}
+              <div className="rounded-[24px] border border-[#EDD9B5]/30 bg-[#102836] p-6 text-center pm-shadow-black">
+                <div className="font-mono text-xs uppercase tracking-wider text-[#EDD9B5]">Scan At Counter</div>
+                {data.qrDataUrl && (
+                  <img
+                    src={data.qrDataUrl}
+                    alt="Checkout QR"
+                    className="mx-auto mt-4 h-40 w-40 rounded-[16px] border border-[#EDD9B5]/50 bg-[#F7F4EC] p-1.5"
+                  />
+                )}
+                <div className="mt-3 font-mono text-sm font-bold text-[#F7F4EC]">{data.card.member_code}</div>
               </div>
-              {shopNotice && (
-                <div className="mt-3 rounded-[12px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-3 text-xs font-semibold">
-                  {shopNotice}
+
+              {/* Storefront Bundles / Gift Shop */}
+              {data.products.length > 0 && (
+                <div className="rounded-[24px] border border-[#EDD9B5]/25 bg-[#102836] p-5 pm-shadow-black">
+                  <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#EDD9B5]">
+                    <ShoppingBag className="h-4 w-4" /> Digital Gift Cards & Bundles
+                  </div>
+                  {shopNotice && (
+                    <div className="mt-3 rounded-[14px] border border-[#EDD9B5] bg-[#0B1E29] p-3 text-xs font-semibold text-[#EDD9B5]">
+                      {shopNotice}
+                    </div>
+                  )}
+                  <div className="mt-4 space-y-3">
+                    {data.products.map((p) => (
+                      <div key={p.id} className="flex items-center justify-between gap-3 rounded-[16px] border border-[#EDD9B5]/20 bg-[#0B1E29] p-4">
+                        <div>
+                          <div className="font-display text-sm font-bold">{p.name}</div>
+                          <p className="mt-0.5 text-xs text-[#9DB3BF]">{p.description}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void buyProduct(p.id)}
+                          className="shrink-0 rounded-full bg-[#EDD9B5] px-4 py-2 font-mono text-xs font-bold text-[#081822] hover:bg-[#F7F4EC] cursor-pointer"
+                        >
+                          {formatMoney(p.price_minor, p.currency)}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {data.products.map((p) => (
-                  <div key={p.id} className="rounded-[14px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] p-4 flex flex-col justify-between">
-                    <div>
-                      <div className="font-display text-sm font-bold">{p.name}</div>
-                      <p className="mt-1 text-xs text-[#C9A9AC]">{p.description}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void buyProduct(p.id)}
-                      className="mt-3 inline-flex items-center justify-between rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-4 py-2 text-xs font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
-                    >
-                      <span>Buy Now</span>
-                      <span className="font-mono">{formatMoney(p.price_minor, p.currency)}</span>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
+            </motion.div>
           )}
 
-          {/* Review Capture */}
-          <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
-            <div className="font-mono text-xs uppercase text-[#C9A9AC]">How was your visit today?</div>
-            <div className="mt-3 flex gap-2">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => setRating(n)}
-                  className={`rounded-full border-[1.5px] p-2 cursor-pointer ${
-                    n <= rating
-                      ? 'border-[#FAF4F2] bg-[#8E1B24] text-[#FAF4F2]'
-                      : 'border-[#6B1118] bg-[#0B0B0B] text-[#C9A9AC]'
-                  }`}
-                >
-                  <Star className="h-4 w-4" fill={n <= rating ? '#FAF4F2' : 'none'} />
-                </button>
-              ))}
-            </div>
-            <input
-              type="text"
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="Optional note for the team..."
-              className="mt-3 w-full rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2 text-xs text-[#FAF4F2]"
-            />
-            <button
-              type="button"
-              onClick={submitReview}
-              className="mt-3 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-5 py-2 text-xs font-bold hover:bg-[#8E1B24] cursor-pointer"
+          {activeTab === 'offers' && (
+            <motion.div
+              key="tab-offers"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-5"
             >
-              Send Rating
-            </button>
-            {reviewNotice && <p className="mt-2 text-xs text-[#C9A9AC]">{reviewNotice}</p>}
-            {googleUrl && (
-              <a
-                href={googleUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-4 py-1.5 text-xs font-bold"
-              >
-                Post to Google Reviews <ExternalLink className="h-3 w-3" />
-              </a>
-            )}
-          </div>
+              {/* Active Coupons */}
+              <div className="rounded-[24px] border border-[#EDD9B5]/30 bg-[#102836] p-5 pm-shadow-black">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#EDD9B5]">
+                  <Ticket className="h-4 w-4" /> Active Offers & Coupons
+                </div>
+                <div className="mt-4 space-y-3">
+                  {claimedOffer && (
+                    <div className="rounded-[16px] border border-[#EDD9B5] bg-[#0B1E29] p-4">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-sm font-bold text-[#EDD9B5]">NEXT20</span>
+                        <span className="rounded-full bg-[#EDD9B5] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#081822]">
+                          Claimed
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs text-[#9DB3BF]">20% OFF on your next specialty coffee</div>
+                    </div>
+                  )}
+                  {data.coupons.map((c) => (
+                    <div key={c.id} className="rounded-[16px] border border-[#EDD9B5]/25 bg-[#0B1E29] p-4">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-sm font-bold text-[#F7F4EC]">{c.code}</span>
+                        <span className="rounded-full bg-[#EDD9B5] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#081822]">
+                          {c.status}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs text-[#9DB3BF] capitalize">{c.reason.replaceAll('_', ' ')}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-          {/* Activity History */}
-          <div className="rounded-[20px] border-[1.5px] border-[#6B1118] bg-[#151011] p-6">
-            <div className="flex items-center justify-between">
-              <div className="font-display text-base font-bold">Pass Activity</div>
-              <a
-                href={`/api/wallet/apple/${encodeURIComponent(data.card.member_code)}`}
-                download
-                className="inline-flex items-center gap-1 font-mono text-xs text-[#C9A9AC] hover:text-[#FAF4F2]"
-              >
-                <Download className="h-3.5 w-3.5" /> .pass.json
-              </a>
-            </div>
-            <div className="mt-3 divide-y divide-[#6B1118]">
-              {data.history.map((e) => (
-                <div key={e.id} className="flex items-center justify-between py-2.5 text-xs">
-                  <div>
-                    <div className="font-semibold">{e.reason || e.entry_type}</div>
-                    <div className="font-mono text-[10px] text-[#C9A9AC]">{formatDateTime(e.created_at)}</div>
+              {/* Referral Card */}
+              <div className="rounded-[24px] border border-[#EDD9B5]/30 bg-[#102836] p-5 pm-shadow-black">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#EDD9B5]">Invite Friends · Both Earn Bonus</div>
+                <div className="mt-1 font-display text-lg font-extrabold">Code: {data.customer.referral_code}</div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const link = `${getPublicOrigin()}/?view=join&org=${data.org.id}&ref=${data.customer.referral_code}`;
+                    void navigator.clipboard.writeText(link);
+                    setCopiedRef(true);
+                    setTimeout(() => setCopiedRef(false), 1800);
+                  }}
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EDD9B5] py-2.5 text-xs font-bold text-[#081822] hover:bg-[#F7F4EC] cursor-pointer"
+                >
+                  {copiedRef ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedRef ? 'Invite Link Copied' : 'Copy Referral Link'}
+                </button>
+              </div>
+
+              {/* News */}
+              {data.news_posts.length > 0 && (
+                <div className="rounded-[24px] border border-[#EDD9B5]/25 bg-[#102836] p-5 pm-shadow-black">
+                  <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#EDD9B5]">
+                    <Store className="h-4 w-4" /> Store Updates
                   </div>
-                  <div className="font-mono font-bold tabular-nums">
-                    {e.amount > 0 ? `+${e.amount}` : e.amount} {e.unit}
+                  <div className="mt-3 space-y-2.5">
+                    {data.news_posts.map((n) => (
+                      <div key={n.id} className="rounded-[14px] border border-[#EDD9B5]/20 bg-[#0B1E29] p-3.5">
+                        <div className="font-display text-sm font-bold">{n.title}</div>
+                        <p className="mt-0.5 text-xs text-[#9DB3BF]">{n.body}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+              )}
+            </motion.div>
+          )}
+
+          {activeTab === 'profile' && (
+            <motion.div
+              key="tab-profile"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-5"
+            >
+              {/* Review Capture */}
+              <div className="rounded-[24px] border border-[#EDD9B5]/25 bg-[#102836] p-5 pm-shadow-black">
+                <div className="font-mono text-xs uppercase text-[#EDD9B5]">How was your visit today?</div>
+                <div className="mt-3 flex gap-2">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setRating(n)}
+                      className={`rounded-full border p-2.5 cursor-pointer transition-colors ${
+                        n <= rating
+                          ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822]'
+                          : 'border-[#EDD9B5]/25 bg-[#081822] text-[#9DB3BF]'
+                      }`}
+                    >
+                      <Star className="h-4 w-4" fill={n <= rating ? '#081822' : 'none'} />
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder="Optional note for the team..."
+                  className="mt-3 w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2.5 text-xs text-[#F7F4EC]"
+                />
+                <button
+                  type="button"
+                  onClick={submitReview}
+                  className="mt-3 rounded-full bg-[#EDD9B5] px-5 py-2 text-xs font-bold text-[#081822] hover:bg-[#F7F4EC] cursor-pointer"
+                >
+                  Send Rating
+                </button>
+                {reviewNotice && <p className="mt-2 text-xs text-[#9DB3BF]">{reviewNotice}</p>}
+                {googleUrl && (
+                  <a
+                    href={googleUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#EDD9B5] bg-[#0B1E29] px-4 py-1.5 text-xs font-bold text-[#EDD9B5]"
+                  >
+                    Post to Google Reviews <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+
+              {/* Activity History */}
+              <div className="rounded-[24px] border border-[#EDD9B5]/25 bg-[#102836] p-5 pm-shadow-black">
+                <div className="flex items-center justify-between">
+                  <div className="font-display text-base font-bold">Pass Activity</div>
+                  <a
+                    href={`/api/wallet/apple/${encodeURIComponent(data.card.member_code)}`}
+                    download
+                    className="inline-flex items-center gap-1 font-mono text-xs text-[#EDD9B5] hover:underline"
+                  >
+                    <Download className="h-3.5 w-3.5" /> .pass.json
+                  </a>
+                </div>
+                <div className="mt-3 divide-y divide-[#EDD9B5]/15">
+                  {data.history.map((e) => (
+                    <div key={e.id} className="flex items-center justify-between py-2.5 text-xs">
+                      <div>
+                        <div className="font-semibold">{e.reason || e.entry_type}</div>
+                        <div className="font-mono text-[10px] text-[#9DB3BF]">{formatDateTime(e.created_at)}</div>
+                      </div>
+                      <div className="font-mono font-bold tabular-nums text-[#EDD9B5]">
+                        {e.amount > 0 ? `+${e.amount}` : e.amount} {e.unit}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
+
+      {/* Bottom 4-Tab Navigation Bar matching reference screenshot */}
+      <nav
+        aria-label="Member navigation"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#EDD9B5]/20 bg-[#081822]/95 backdrop-blur-md"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-4 px-2 py-2">
+          {[
+            { id: 'home' as const, label: 'Home', icon: Home },
+            { id: 'rewards' as const, label: 'Rewards', icon: Gift },
+            { id: 'offers' as const, label: 'Offers', icon: Tag },
+            { id: 'profile' as const, label: 'Profile', icon: UserIcon },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className="relative flex flex-col items-center gap-1 py-1.5 text-[11px] font-semibold cursor-pointer"
+              >
+                <Icon className={`h-5 w-5 transition-colors ${active ? 'text-[#EDD9B5]' : 'text-[#9DB3BF]'}`} />
+                <span className={active ? 'text-[#EDD9B5]' : 'text-[#9DB3BF]'}>{tab.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="customerTabUnderline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="mt-0.5 h-[2px] w-10 rounded-full bg-[#EDD9B5]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 };

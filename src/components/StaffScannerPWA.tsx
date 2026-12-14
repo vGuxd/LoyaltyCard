@@ -320,46 +320,46 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
 
   if (!token) {
     return (
-      <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2] flex flex-col">
-        <header className="border-b-[1.5px] border-[#8E1B24] px-4 py-4 flex items-center justify-between">
+      <div className="min-h-screen pm-geo-bg bg-[#081822] text-[#F7F4EC] flex flex-col">
+        <header className="border-b border-[#EDD9B5]/20 px-4 py-4 flex items-center justify-between bg-[#081822]/90">
           <button
             type="button"
             onClick={() => onNavigate('marketing')}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#EDD9B5]/40 bg-[#102836] px-3.5 py-1.5 text-xs font-semibold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Home
+            <ArrowLeft className="h-3.5 w-3.5 text-[#EDD9B5]" /> Home
           </button>
-          <div className="font-display text-sm font-bold uppercase tracking-wider text-[#C9A9AC]">
+          <div className="font-display text-sm font-bold uppercase tracking-wider text-[#EDD9B5]">
             Staff Scanner PWA
           </div>
           <button
             type="button"
             onClick={() => onNavigate('dashboard', { org: orgId })}
-            className="rounded-full border-[1.5px] border-[#8E1B24] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+            className="rounded-full border border-[#EDD9B5]/35 bg-[#102836] px-3.5 py-1.5 text-xs font-semibold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
           >
             Dashboard
           </button>
         </header>
 
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
-          <div className="rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#151011] p-6 sm:p-8 pm-shadow-red">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#C9A9AC]">
-              <Lock className="h-4 w-4 text-[#8E1B24]" /> Counter Authentication
+          <div className="rounded-[24px] border border-[#EDD9B5]/35 bg-[#102836] p-6 sm:p-8 pm-shadow-black">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#EDD9B5]">
+              <Lock className="h-4 w-4 text-[#EDD9B5]" /> Counter Authentication
             </div>
-            <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight">Enter Staff PIN</h1>
-            <p className="mt-1 text-xs text-[#C9A9AC]">
-              Demo PINs: <code className="font-mono text-[#FAF4F2]">1234</code> Owner ·{' '}
-              <code className="font-mono text-[#FAF4F2]">2345</code> Manager ·{' '}
-              <code className="font-mono text-[#FAF4F2]">4567</code> Barista
+            <h1 className="mt-2 font-display text-2xl font-bold tracking-tight">Enter Staff PIN</h1>
+            <p className="mt-1 text-xs text-[#9DB3BF]">
+              Demo PINs: <code className="font-mono text-[#EDD9B5]">1234</code> Owner ·{' '}
+              <code className="font-mono text-[#EDD9B5]">2345</code> Manager ·{' '}
+              <code className="font-mono text-[#EDD9B5]">4567</code> Barista
             </p>
 
             {error && (
-              <div className="mt-4 rounded-[12px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-3 text-xs font-semibold text-[#FAF4F2]">
+              <div className="mt-4 rounded-[12px] border border-[#EDD9B5]/60 bg-[#132F3F] p-3 text-xs font-semibold text-[#EDD9B5]">
                 {error}
               </div>
             )}
 
-            <div className="mt-5 rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] py-3 text-center font-mono text-3xl font-extrabold tracking-[0.4em]">
+            <div className="mt-5 rounded-[14px] border border-[#EDD9B5]/35 bg-[#081822] py-3 text-center font-mono text-3xl font-bold tracking-[0.4em] text-[#EDD9B5]">
               {pin ? '•'.repeat(pin.length) : '----'}
             </div>
 
@@ -381,10 +381,10 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                       if (next.length === 4) void handlePinLogin(next);
                     }
                   }}
-                  className={`rounded-[14px] border-[1.5px] py-3 font-display text-lg font-bold transition-colors cursor-pointer ${
+                  className={`rounded-[14px] border py-3 font-display text-lg font-bold transition-colors cursor-pointer ${
                     k === 'Go'
-                      ? 'border-[#FAF4F2] bg-[#8E1B24] text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B]'
-                      : 'border-[#6B1118] bg-[#0B0B0B] text-[#FAF4F2] hover:border-[#FAF4F2] hover:bg-[#8E1B24]'
+                      ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] hover:bg-[#F4E4C8]'
+                      : 'border-[#EDD9B5]/25 bg-[#081822] text-[#F7F4EC] hover:border-[#EDD9B5] hover:bg-[#132F3F]'
                   }`}
                 >
                   {k}
@@ -398,27 +398,27 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
   }
 
   const layout = lookup?.design?.layout || lookup?.program?.config.pass_layout || 'stamp';
-  const target = lookup?.program.stamps_required || lookup?.program.config.target_value || 8;
+  const target = lookup?.program.stamps_required || lookup?.program.config.target_value || 10;
   const currency = lookup?.org.default_currency || 'USD';
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2]">
-      <header className="border-b-[1.5px] border-[#8E1B24] bg-[#151011]">
+    <div className="min-h-screen pm-geo-bg bg-[#081822] text-[#F7F4EC]">
+      <header className="border-b border-[#EDD9B5]/20 bg-[#102836]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('marketing')}
-              className="rounded-full border-[1.5px] border-[#FAF4F2] p-2 hover:bg-[#8E1B24] cursor-pointer"
+              className="rounded-full border border-[#EDD9B5]/40 bg-[#081822] p-2 hover:border-[#EDD9B5] cursor-pointer"
               aria-label="Back to home"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4 text-[#EDD9B5]" />
             </button>
             <div>
-              <div className="font-display text-base font-extrabold tracking-tight">
+              <div className="font-display text-base font-bold tracking-tight">
                 {lookup?.org.name || 'Passmark'} · Counter Scanner
               </div>
-              <div className="font-mono text-[11px] text-[#C9A9AC]">{staffLabel}</div>
+              <div className="font-mono text-[11px] text-[#9DB3BF]">{staffLabel}</div>
             </div>
           </div>
 
@@ -427,7 +427,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
               <select
                 value={selectedLocId}
                 onChange={(e) => setSelectedLocId(e.target.value)}
-                className="rounded-full border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-1.5 text-xs font-semibold text-[#FAF4F2]"
+                className="rounded-full border border-[#EDD9B5]/35 bg-[#081822] px-3.5 py-1.5 text-xs font-semibold text-[#F7F4EC]"
               >
                 {locations.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -443,14 +443,14 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                 setPin('');
                 sessionStorage.removeItem(`pm_scanner_tok_${orgId}`);
               }}
-              className="rounded-full border-[1.5px] border-[#FAF4F2] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+              className="rounded-full border border-[#EDD9B5]/35 bg-[#081822] px-3.5 py-1.5 text-xs font-semibold hover:border-[#EDD9B5] cursor-pointer"
             >
               Lock PIN
             </button>
             <button
               type="button"
               onClick={() => onNavigate('dashboard', { org: orgId })}
-              className="rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-3.5 py-1.5 text-xs font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+              className="rounded-full bg-[#EDD9B5] px-4 py-1.5 text-xs font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
             >
               Merchant View
             </button>
@@ -462,36 +462,36 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
         {/* Left column: Scan / Member Lookup */}
         <section className="space-y-5 lg:col-span-5">
           {queuedScans.length > 0 && (
-            <div className="flex items-center justify-between rounded-[16px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4">
-              <div className="flex items-center gap-2 text-xs font-bold">
+            <div className="flex items-center justify-between rounded-[16px] border border-[#EDD9B5]/50 bg-[#132F3F] p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#EDD9B5]">
                 <WifiOff className="h-4 w-4" />
                 {queuedScans.length} offline scan(s) queued
               </div>
               <button
                 type="button"
                 onClick={replayOfflineQueue}
-                className="rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-3 py-1 text-xs font-bold text-[#0B0B0B] cursor-pointer"
+                className="rounded-full bg-[#EDD9B5] px-3 py-1 text-xs font-bold text-[#081822] cursor-pointer"
               >
                 Sync Now
               </button>
             </div>
           )}
 
-          <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5">
+          <div className="rounded-[22px] border border-[#EDD9B5]/30 bg-[#102836] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs uppercase text-[#C9A9AC]">Scan or Enter Code</span>
+              <span className="font-mono text-xs uppercase text-[#EDD9B5]">Scan or Enter Code</span>
               <button
                 type="button"
                 onClick={toggleCamera}
-                className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-3 py-1 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#EDD9B5]/35 bg-[#081822] px-3 py-1 text-xs font-semibold hover:border-[#EDD9B5] cursor-pointer"
               >
-                <Camera className="h-3.5 w-3.5" />
+                <Camera className="h-3.5 w-3.5 text-[#EDD9B5]" />
                 {cameraActive ? 'Close Camera' : 'Camera QR'}
               </button>
             </div>
 
             {cameraActive && (
-              <div className="mt-4 overflow-hidden rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B]">
+              <div className="mt-4 overflow-hidden rounded-[14px] border border-[#EDD9B5]/40 bg-[#081822]">
                 <video ref={videoRef} autoPlay playsInline muted className="h-48 w-full object-cover" />
               </div>
             )}
@@ -508,19 +508,19 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                 value={memberCodeInput}
                 onChange={(e) => setMemberCodeInput(e.target.value)}
                 placeholder="PM-RC-1042"
-                className="flex-1 rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2.5 font-mono text-sm font-bold uppercase text-[#FAF4F2]"
+                className="flex-1 rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2.5 font-mono text-sm font-bold uppercase text-[#F7F4EC] focus:border-[#EDD9B5] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-4 py-2.5 text-sm font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[14px] bg-[#EDD9B5] px-4 py-2.5 text-sm font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
               >
                 <Search className="h-4 w-4" /> Find
               </button>
             </form>
 
             <div className="mt-4">
-              <div className="font-mono text-[10px] uppercase text-[#C9A9AC]">Quick test cards</div>
+              <div className="font-mono text-[10px] uppercase text-[#9DB3BF]">Quick test cards</div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {[
                   { code: 'PM-RC-1042', label: 'Stamp · Clara' },
@@ -536,10 +536,10 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                       setMemberCodeInput(c.code);
                       void fetchCard(c.code);
                     }}
-                    className={`rounded-full border-[1.5px] px-3 py-1 font-mono text-[11px] font-semibold cursor-pointer ${
+                    className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
                       lookup?.card.member_code === c.code
-                        ? 'border-[#FAF4F2] bg-[#8E1B24] text-[#FAF4F2]'
-                        : 'border-[#6B1118] bg-[#0B0B0B] text-[#C9A9AC] hover:border-[#FAF4F2] hover:text-[#FAF4F2]'
+                        ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822]'
+                        : 'border-[#EDD9B5]/25 bg-[#081822] text-[#9DB3BF] hover:border-[#EDD9B5] hover:text-[#F7F4EC]'
                     }`}
                   >
                     {c.code} · {c.label}
@@ -549,22 +549,22 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
             </div>
           </div>
 
-          <div className="rounded-[20px] border-[1.5px] border-[#6B1118] bg-[#151011] p-5">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#C9A9AC]">
-              <Ticket className="h-4 w-4 text-[#8E1B24]" /> Redeem Promo Coupon
+          <div className="rounded-[22px] border border-[#EDD9B5]/25 bg-[#102836] p-5">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#EDD9B5]">
+              <Ticket className="h-4 w-4" /> Redeem Promo Coupon
             </div>
             <div className="mt-3 flex gap-2">
               <input
                 type="text"
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
-                className="flex-1 rounded-[14px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2 font-mono text-sm uppercase text-[#FAF4F2]"
+                className="flex-1 rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2 font-mono text-sm uppercase text-[#F7F4EC] focus:border-[#EDD9B5] focus:outline-none"
               />
               <button
                 type="button"
                 disabled={busy || !lookup}
                 onClick={() => void dispatchScan('coupon_redeem', undefined, couponInput)}
-                className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-4 py-2 text-xs font-bold hover:bg-[#8E1B24] cursor-pointer"
+                className="rounded-[14px] border border-[#EDD9B5]/40 bg-[#081822] px-4 py-2 text-xs font-bold text-[#EDD9B5] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer transition-colors"
               >
                 Redeem Code
               </button>
@@ -582,7 +582,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.16 }}
-                className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-sm font-semibold"
+                className="rounded-[14px] border border-[#EDD9B5]/60 bg-[#132F3F] p-4 text-sm font-semibold text-[#EDD9B5]"
               >
                 {error}
               </motion.div>
@@ -594,9 +594,9 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.16 }}
-                className="flex items-center gap-2 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#151011] p-4 text-sm font-semibold text-[#FAF4F2]"
+                className="flex items-center gap-2 rounded-[14px] border border-[#EDD9B5]/40 bg-[#102836] p-4 text-sm font-semibold text-[#F7F4EC]"
               >
-                <Check className="h-4 w-4 text-[#8E1B24] shrink-0" />
+                <Check className="h-4 w-4 text-[#EDD9B5] shrink-0" />
                 <span>{notice}</span>
               </motion.div>
             )}
@@ -609,23 +609,23 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-6 pm-shadow-ivory"
+                className="rounded-[24px] border border-[#EDD9B5]/40 bg-[#132F3F] p-6 pm-shadow-black"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-xs uppercase tracking-widest text-[#FAF4F2]/80">
+                    <div className="font-mono text-xs uppercase tracking-widest text-[#EDD9B5]">
                       {lookup.program.name} · {layout.toUpperCase()}
                     </div>
-                    <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#FAF4F2]">
+                    <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#F7F4EC]">
                       {customerDisplayName(lookup.customer)}
                     </h2>
-                    <div className="mt-1 font-mono text-xs text-[#FAF4F2]/80">
+                    <div className="mt-1 font-mono text-xs text-[#9DB3BF]">
                       {lookup.card.member_code} · {lookup.customer.total_visits} total visits
                     </div>
                   </div>
-                  <div className="rounded-[16px] border-[1.5px] border-[#0B0B0B] bg-[#0B0B0B] px-4 py-3 text-right">
-                    <div className="font-mono text-[10px] uppercase text-[#C9A9AC]">Current Balance</div>
-                    <div className="font-display text-2xl font-extrabold tabular-nums text-[#FAF4F2]">
+                  <div className="rounded-[16px] border border-[#EDD9B5]/35 bg-[#081822] px-4 py-3 text-right">
+                    <div className="font-mono text-[10px] uppercase text-[#9DB3BF]">Current Balance</div>
+                    <div className="font-display text-2xl font-bold tabular-nums text-[#EDD9B5]">
                       {layout === 'prepaid'
                         ? formatMoney(lookup.card.balance_credit_minor, currency)
                         : layout === 'points' || layout === 'tier'
@@ -636,7 +636,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                 </div>
 
                 {lookup.card.current_tier_id && (
-                  <div className="mt-3 inline-flex rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-3 py-1 text-xs font-bold">
+                  <div className="mt-3 inline-flex rounded-full border border-[#EDD9B5]/45 bg-[#081822] px-3 py-1 text-xs font-bold text-[#EDD9B5]">
                     Tier:{' '}
                     {lookup.tiers.find((t) => t.id === lookup.card.current_tier_id)?.name || 'Member'}
                   </div>
@@ -644,15 +644,15 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {(layout === 'points' || layout === 'tier' || layout === 'prepaid') && (
-                    <label className="sm:col-span-2 flex items-center justify-between rounded-[14px] border-[1.5px] border-[#0B0B0B] bg-[#0B0B0B] px-4 py-2.5">
-                      <span className="text-xs font-semibold uppercase text-[#C9A9AC]">Receipt amount ($)</span>
+                    <label className="sm:col-span-2 flex items-center justify-between rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] px-4 py-2.5">
+                      <span className="text-xs font-semibold uppercase text-[#9DB3BF]">Receipt amount ($)</span>
                       <input
                         type="number"
                         step="0.50"
                         min="0"
                         value={spendDollars}
                         onChange={(e) => setSpendDollars(e.target.value)}
-                        className="w-28 bg-transparent text-right font-mono text-base font-bold text-[#FAF4F2] focus:outline-none"
+                        className="w-28 bg-transparent text-right font-mono text-base font-bold text-[#EDD9B5] focus:outline-none"
                       />
                     </label>
                   )}
@@ -665,7 +665,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('topup')}
-                        className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-3 text-sm font-bold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#FAF4F2] cursor-pointer"
+                        className="flex items-center justify-center gap-2 rounded-full bg-[#EDD9B5] px-5 py-3 text-sm font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
                       >
                         <Plus className="h-4 w-4" /> Top Up Balance
                       </motion.button>
@@ -675,9 +675,9 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('spend')}
-                        className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-5 py-3 text-sm font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                        className="flex items-center justify-center gap-2 rounded-full border border-[#EDD9B5]/45 bg-[#081822] px-5 py-3 text-sm font-bold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
                       >
-                        <CreditCard className="h-4 w-4" /> Deduct Order
+                        <CreditCard className="h-4 w-4 text-[#EDD9B5]" /> Deduct Order
                       </motion.button>
                     </>
                   ) : layout === 'multipass' ? (
@@ -687,7 +687,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => void dispatchScan('multipass_use')}
-                      className="sm:col-span-2 flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-3 text-sm font-bold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#FAF4F2] cursor-pointer"
+                      className="sm:col-span-2 flex items-center justify-center gap-2 rounded-full bg-[#EDD9B5] px-5 py-3 text-sm font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
                     >
                       <MinusCircle className="h-4 w-4" /> Check Off 1 Visit From Bundle
                     </motion.button>
@@ -699,7 +699,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('earn')}
-                        className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-3 text-sm font-bold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-[#FAF4F2] cursor-pointer"
+                        className="flex items-center justify-center gap-2 rounded-full bg-[#EDD9B5] px-5 py-3 text-sm font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
                       >
                         <ScanLine className="h-4 w-4" />{' '}
                         {layout === 'points' || layout === 'tier' ? 'Award Points' : 'Issue Stamp (+1)'}
@@ -710,24 +710,24 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.96 }}
                         onClick={() => void dispatchScan('redeem_reward')}
-                        className="flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-5 py-3 text-sm font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                        className="flex items-center justify-center gap-2 rounded-full border border-[#EDD9B5]/45 bg-[#081822] px-5 py-3 text-sm font-bold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
                       >
-                        <Gift className="h-4 w-4" /> Redeem Reward
+                        <Gift className="h-4 w-4 text-[#EDD9B5]" /> Redeem Reward
                       </motion.button>
                     </>
                   )}
                 </div>
 
                 {lastIdempKey && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#FAF4F2]/30 pt-3">
-                    <span className="font-mono text-[11px] text-[#FAF4F2]/80">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EDD9B5]/20 pt-3">
+                    <span className="font-mono text-[11px] text-[#9DB3BF]">
                       Key: {lastIdempKey.slice(0, 22)}...
                     </span>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => void dispatchScan('earn', lastIdempKey)}
-                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] px-3 py-1 text-[11px] font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#EDD9B5]/40 bg-[#081822] px-3 py-1 text-[11px] font-bold text-[#EDD9B5] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
                     >
                       <RefreshCw className="h-3 w-3" /> Replay Last Key (Test Idempotency)
                     </button>
@@ -736,13 +736,13 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
               </motion.div>
 
               {/* Ledger History with Append-Only Reversal */}
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5">
+              <div className="rounded-[22px] border border-[#EDD9B5]/30 bg-[#102836] p-5">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-lg font-bold">Immutable Card Ledger</h3>
-                  <span className="font-mono text-xs text-[#C9A9AC]">{lookup.history.length} entries</span>
+                  <span className="font-mono text-xs text-[#9DB3BF]">{lookup.history.length} entries</span>
                 </div>
 
-                <div className="mt-4 divide-y divide-[#6B1118]">
+                <div className="mt-4 divide-y divide-[#EDD9B5]/15">
                   {lookup.history.map((entry) => {
                     const alreadyReversed = lookup.history.some((x) => x.reverses_entry_id === entry.id);
                     const canReverse = entry.entry_type !== 'reversal' && !alreadyReversed;
@@ -750,17 +750,17 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                       <div key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="rounded-full border border-[#8E1B24] bg-[#0B0B0B] px-2 py-0.5 font-mono text-[10px] uppercase">
+                            <span className="rounded-full border border-[#EDD9B5]/35 bg-[#081822] px-2 py-0.5 font-mono text-[10px] uppercase text-[#EDD9B5]">
                               {entry.entry_type}
                             </span>
-                            <span className="font-semibold text-[#FAF4F2]">{entry.reason || entry.unit}</span>
+                            <span className="font-semibold text-[#F7F4EC]">{entry.reason || entry.unit}</span>
                           </div>
-                          <div className="mt-1 font-mono text-[11px] text-[#C9A9AC]">
+                          <div className="mt-1 font-mono text-[11px] text-[#9DB3BF]">
                             #{entry.id} · {formatDateTime(entry.created_at)} · balance after: {entry.balance_after}
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-sm font-bold tabular-nums text-[#FAF4F2]">
+                          <span className="font-mono text-sm font-bold tabular-nums text-[#EDD9B5]">
                             {entry.amount > 0 ? `+${entry.amount}` : entry.amount} {entry.unit}
                           </span>
                           {canReverse ? (
@@ -768,12 +768,12 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
                               type="button"
                               disabled={busy}
                               onClick={() => void reverseEntry(entry.id)}
-                              className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#FAF4F2] px-2.5 py-1 font-mono text-[11px] hover:bg-[#8E1B24] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#EDD9B5]/40 px-2.5 py-1 font-mono text-[11px] text-[#F7F4EC] hover:border-[#EDD9B5] hover:bg-[#081822] cursor-pointer"
                             >
-                              <RotateCcw className="h-3 w-3" /> Undo
+                              <RotateCcw className="h-3 w-3 text-[#EDD9B5]" /> Undo
                             </button>
                           ) : (
-                            <span className="font-mono text-[10px] uppercase text-[#C9A9AC]">
+                            <span className="font-mono text-[10px] uppercase text-[#9DB3BF]">
                               {alreadyReversed ? 'Reversed' : 'Reversal'}
                             </span>
                           )}
@@ -785,7 +785,7 @@ export const StaffScannerPWA: React.FC<StaffScannerPWAProps> = ({ orgId, onNavig
               </div>
             </>
           ) : (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-10 text-center text-sm text-[#C9A9AC]">
+            <div className="rounded-[22px] border border-[#EDD9B5]/30 bg-[#102836] p-10 text-center text-sm text-[#9DB3BF]">
               Look up a member code on the left to inspect balance and record checkout activity.
             </div>
           )}

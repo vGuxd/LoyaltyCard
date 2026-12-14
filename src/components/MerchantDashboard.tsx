@@ -228,9 +228,9 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   // Designer state
   const [selectedDesignId, setSelectedDesignId] = useState<string>('');
   const [dLayoutMode, setDLayoutMode] = useState<DesignLayoutMode>('template');
-  const [dBg, setDBg] = useState('#0B0B0B');
-  const [dFg, setDFg] = useState('#FAF4F2');
-  const [dLabelColor, setDLabelColor] = useState('#C9A9AC');
+  const [dBg, setDBg] = useState("#102836");
+  const [dFg, setDFg] = useState("#F7F4EC");
+  const [dLabelColor, setDLabelColor] = useState("#9DB3BF");
   const [dLogoText, setDLogoText] = useState('ROAST & CRUMB');
   const [dHeader, setDHeader] = useState('CROSBY · WEST VILLAGE');
   const [dFooter, setDFooter] = useState('Collect 8 stamps for any pour.');
@@ -297,9 +297,9 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
         const d = snapData.card_designs[0];
         setSelectedDesignId(d.id);
         setDLayoutMode(d.layout_mode);
-        setDBg(d.background_color || '#0B0B0B');
-        setDFg(d.foreground_color || '#FAF4F2');
-        setDLabelColor(d.label_color || '#C9A9AC');
+        setDBg(d.background_color || "#102836");
+        setDFg(d.foreground_color || "#F7F4EC");
+        setDLabelColor(d.label_color || "#9DB3BF");
         setDLogoText(d.label_text?.en?.logo || snapData.org.name.toUpperCase());
         setDHeader(d.label_text?.en?.header || 'MEMBER PASS');
         setDFooter(d.label_text?.en?.footer || '');
@@ -401,9 +401,9 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   useEffect(() => {
     if (selectedDesign) {
       setDLayoutMode(selectedDesign.layout_mode);
-      setDBg(selectedDesign.background_color || '#0B0B0B');
-      setDFg(selectedDesign.foreground_color || '#FAF4F2');
-      setDLabelColor(selectedDesign.label_color || '#C9A9AC');
+      setDBg(selectedDesign.background_color || "#102836");
+      setDFg(selectedDesign.foreground_color || "#F7F4EC");
+      setDLabelColor(selectedDesign.label_color || "#9DB3BF");
       setDLogoText(selectedDesign.label_text?.en?.logo || snap?.org.name.toUpperCase() || '');
       setDHeader(selectedDesign.label_text?.en?.header || '');
       setDFooter(selectedDesign.label_text?.en?.footer || '');
@@ -437,8 +437,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
   if (!snap) {
     return (
-      <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2] flex items-center justify-center">
-        <div className="font-mono text-sm text-[#C9A9AC]">Loading merchant workspace...</div>
+      <div className="min-h-screen bg-[#081822] text-[#F7F4EC] flex items-center justify-center">
+        <div className="font-mono text-sm text-[#9DB3BF]">Loading merchant workspace...</div>
       </div>
     );
   }
@@ -453,15 +453,15 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   const apiAllowed = hasBool('api_access');
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#FAF4F2]">
+    <div className="min-h-screen pm-geo-bg bg-[#081822] text-[#F7F4EC]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b-[1.5px] border-[#8E1B24] bg-[#0B0B0B]">
+      <header className="sticky top-0 z-30 border-b-[1.5px] border-[#EDD9B5]/30 bg-[#081822]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('marketing')}
-              className="rounded-full border-[1.5px] border-[#FAF4F2] p-2 hover:bg-[#8E1B24] cursor-pointer"
+              className="rounded-full border-[1.5px] border-[#EDD9B5]/45 p-2 text-[#F7F4EC] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
               aria-label="Back to landing site"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -470,7 +470,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
               <div className="font-display text-base font-extrabold tracking-tight">
                 {snap.org.name}
               </div>
-              <div className="flex items-center gap-2 font-mono text-[11px] text-[#C9A9AC]">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-[#9DB3BF]">
                 <span>{snap.plan.name} Plan</span>
                 <span>·</span>
                 <span>{snap.usage.active_cards} active cards</span>
@@ -486,7 +486,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   onTokenChange(e.target.value, '');
                   onNavigate('dashboard', { org: e.target.value });
                 }}
-                className="rounded-full border-[1.5px] border-[#8E1B24] bg-[#151011] px-3 py-1.5 text-xs font-semibold text-[#FAF4F2]"
+                className="rounded-full border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] px-3 py-1.5 text-xs font-semibold text-[#F7F4EC]"
               >
                 {orgs.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -498,14 +498,14 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('scanner', { org: snap.org.id })}
-              className="rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-4 py-1.5 text-xs font-bold text-[#FAF4F2] hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+              className="rounded-full bg-[#EDD9B5] px-4 py-1.5 text-xs font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
             >
               Open Staff Scanner
             </button>
             <button
               type="button"
               onClick={() => onNavigate('join', { org: snap.org.id, program: snap.programs[0]?.id || '' })}
-              className="rounded-full border-[1.5px] border-[#FAF4F2] px-4 py-1.5 text-xs font-semibold hover:bg-[#8E1B24] cursor-pointer"
+              className="rounded-full border-[1.5px] border-[#EDD9B5]/45 px-4 py-1.5 text-xs font-semibold text-[#F7F4EC] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
             >
               Customer Join View
             </button>
@@ -528,15 +528,15 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   onClick={() => setSection(item.id)}
                   className={`relative flex items-center gap-2.5 rounded-[14px] border-[1.5px] px-3.5 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#FAF4F2] text-[#FAF4F2] pm-shadow-ivory'
-                      : 'border-[#6B1118] bg-[#151011] text-[#C9A9AC] hover:border-[#FAF4F2] hover:text-[#FAF4F2]'
+                      ? 'border-[#EDD9B5] text-[#081822] pm-shadow-black'
+                      : 'border-[#EDD9B5]/20 bg-[#102836] text-[#9DB3BF] hover:border-[#EDD9B5]/45 hover:text-[#F7F4EC]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="dashNavActive"
                       transition={{ type: 'spring', stiffness: 440, damping: 34 }}
-                      className="absolute inset-0 rounded-[12px] bg-[#8E1B24]"
+                      className="absolute inset-0 rounded-[12px] bg-[#EDD9B5]"
                       aria-hidden="true"
                     />
                   )}
@@ -558,7 +558,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.16 }}
-                className="flex items-center gap-2 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-4 text-sm font-semibold"
+                className="flex items-center gap-2 rounded-[14px] border border-[#EDD9B5]/60 bg-[#132F3F] p-4 text-sm font-semibold text-[#F7F4EC]"
               >
                 <Check className="h-4 w-4 shrink-0" />
                 <span>{banner}</span>
@@ -571,7 +571,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.16 }}
-                className="rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#6B1118] p-4 text-sm font-semibold"
+                className="rounded-[14px] border border-[#EDD9B5]/60 bg-[#132F3F] p-4 text-sm font-semibold text-[#EDD9B5]"
               >
                 {error}
               </motion.div>
@@ -583,10 +583,10 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.16 }}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] p-5 pm-shadow-ivory"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border border-[#EDD9B5]/60 bg-[#132F3F] p-5 pm-shadow-black"
               >
                 <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-[#FAF4F2]/80">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#F7F4EC]/80">
                     Plan Upgrade Required ({upgradePrompt.requiredPlan.toUpperCase()})
                   </div>
                   <div className="mt-1 font-display text-lg font-bold">{upgradePrompt.message}</div>
@@ -595,7 +595,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setSection('billing')}
-                  className="rounded-full border-[1.5px] border-[#0B0B0B] bg-[#FAF4F2] px-5 py-2 text-xs font-bold text-[#0B0B0B] cursor-pointer"
+                  className="rounded-full bg-[#EDD9B5] px-5 py-2 text-xs font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
                 >
                   Review Plans & Upgrade
                 </motion.button>
@@ -624,28 +624,28 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     key={kpi.label}
                     whileHover={{ y: -3 }}
                     transition={{ duration: 0.16 }}
-                    className="rounded-[18px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-5 hover:border-[#FAF4F2] transition-colors"
+                    className="rounded-[18px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-5 hover:border-[#EDD9B5]/45 transition-colors"
                   >
-                    <div className="font-mono text-[11px] uppercase text-[#C9A9AC]">{kpi.label}</div>
+                    <div className="font-mono text-[11px] uppercase text-[#9DB3BF]">{kpi.label}</div>
                     <div className="mt-2 font-display text-3xl font-extrabold tabular-nums">{kpi.value}</div>
-                    <div className="mt-1 text-xs text-[#C9A9AC]">{kpi.sub}</div>
+                    <div className="mt-1 text-xs text-[#9DB3BF]">{kpi.sub}</div>
                   </motion.div>
                 ))}
               </div>
 
               {/* Hatched/Solid Bar Chart (Zero gradients, black/crimson/alabaster patterns) */}
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="font-display text-xl font-bold">7-Day Counter Traffic (daily_stats)</h2>
-                    <p className="text-xs text-[#C9A9AC]">Visits (solid crimson) vs. Rewards redeemed (hatched alabaster)</p>
+                    <p className="text-xs text-[#9DB3BF]">Visits (solid champagne gold) vs. Rewards redeemed (hatched ivory)</p>
                   </div>
                   <div className="flex items-center gap-4 font-mono text-[11px]">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-3 w-3 border border-[#FAF4F2] bg-[#8E1B24]" /> Visits
+                      <span className="h-3 w-3 border border-[#EDD9B5] bg-[#EDD9B5]" /> Visits
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-3 w-3 border border-[#FAF4F2] bg-[#0B0B0B]" /> Redeemed
+                      <span className="h-3 w-3 border border-[#F7F4EC] bg-[#081822]" /> Redeemed
                     </span>
                   </div>
                 </div>
@@ -660,7 +660,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   >
                     <defs>
                       <pattern id="pm-chart-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                        <line x1="0" y1="0" x2="0" y2="8" stroke="#FAF4F2" strokeWidth="2" />
+                        <line x1="0" y1="0" x2="0" y2="8" stroke="#F7F4EC" strokeWidth="2" />
                       </pattern>
                     </defs>
                     {latestStats.map((s, i) => {
@@ -681,8 +681,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                             width="82"
                             height="198"
                             rx="10"
-                            fill={isHovered ? '#0B0B0B' : 'transparent'}
-                            stroke={isHovered ? '#FAF4F2' : 'transparent'}
+                            fill={isHovered ? '#081822' : 'transparent'}
+                            stroke={isHovered ? '#EDD9B5' : 'transparent'}
                             strokeWidth="1.5"
                           />
                           <rect
@@ -690,8 +690,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                             y={175 - vH}
                             width="30"
                             height={vH}
-                            fill={isHovered ? '#B8232E' : '#8E1B24'}
-                            stroke="#FAF4F2"
+                            fill={isHovered ? '#F4E4C8' : '#EDD9B5'}
+                            stroke="#081822"
                             strokeWidth={isHovered ? '2' : '1.5'}
                             rx="4"
                           />
@@ -701,18 +701,18 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                             width="26"
                             height={rH}
                             fill="url(#pm-chart-hatch)"
-                            stroke="#FAF4F2"
+                            stroke="#F7F4EC"
                             strokeWidth={isHovered ? '2' : '1.5'}
                             rx="4"
                           />
-                          <text x={xBase + 15} y={170 - vH} textAnchor="middle" fill="#FAF4F2" fontSize="11" fontFamily="monospace">
+                          <text x={xBase + 15} y={170 - vH} textAnchor="middle" fill="#F7F4EC" fontSize="11" fontFamily="monospace">
                             {s.visits}
                           </text>
                           <text
                             x={xBase + 31}
                             y={198}
                             textAnchor="middle"
-                            fill={isHovered ? '#FAF4F2' : '#C9A9AC'}
+                            fill={isHovered ? '#EDD9B5' : '#9DB3BF'}
                             fontSize="11"
                             fontFamily="monospace"
                           >
@@ -723,7 +723,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     })}
                   </svg>
 
-                  <div className="mt-3 min-h-[46px] rounded-[14px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="mt-3 min-h-[46px] rounded-[14px] border-[1.5px] border-[#EDD9B5]/20 bg-[#081822] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
                     <AnimatePresence mode="wait">
                       {hoveredStatIdx !== null && latestStats[hoveredStatIdx] ? (
                         <motion.div
@@ -734,24 +734,24 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           transition={{ duration: 0.14 }}
                           className="flex w-full flex-wrap items-center justify-between gap-3 text-xs"
                         >
-                          <span className="font-mono font-bold text-[#FAF4F2]">
+                          <span className="font-mono font-bold text-[#F7F4EC]">
                             {formatShortDate(latestStats[hoveredStatIdx].stat_date)}
                           </span>
-                          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#C9A9AC]">
+                          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#9DB3BF]">
                             <span>
-                              Visits: <strong className="text-[#FAF4F2]">{latestStats[hoveredStatIdx].visits}</strong>
+                              Visits: <strong className="text-[#F7F4EC]">{latestStats[hoveredStatIdx].visits}</strong>
                             </span>
                             <span>
                               Returning:{' '}
-                              <strong className="text-[#FAF4F2]">{latestStats[hoveredStatIdx].returning_visits}</strong>
+                              <strong className="text-[#F7F4EC]">{latestStats[hoveredStatIdx].returning_visits}</strong>
                             </span>
                             <span>
                               Redeemed:{' '}
-                              <strong className="text-[#FAF4F2]">{latestStats[hoveredStatIdx].rewards_redeemed}</strong>
+                              <strong className="text-[#F7F4EC]">{latestStats[hoveredStatIdx].rewards_redeemed}</strong>
                             </span>
                             <span>
                               Revenue:{' '}
-                              <strong className="text-[#FAF4F2]">
+                              <strong className="text-[#F7F4EC]">
                                 {formatMoney(latestStats[hoveredStatIdx].spend_minor, snap.org.default_currency)}
                               </strong>
                             </span>
@@ -764,7 +764,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.14 }}
-                          className="font-mono text-[11px] text-[#C9A9AC]"
+                          className="font-mono text-[11px] text-[#9DB3BF]"
                         >
                           Hover or click any day column above to inspect visits, returning regulars, redemptions, and revenue.
                         </motion.div>
@@ -775,20 +775,20 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
               </div>
 
               {/* Recent Audit */}
-              <div className="rounded-[20px] border-[1.5px] border-[#6B1118] bg-[#151011] p-6">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/20 bg-[#102836] p-6">
                 <h3 className="font-display text-lg font-bold">Latest Ledger & Audit Activity</h3>
-                <div className="mt-3 divide-y divide-[#6B1118]">
+                <div className="mt-3 divide-y divide-[#EDD9B5]/15">
                   {snap.audit_log.slice(0, 5).map((a) => (
                     <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
                       <div>
-                        <span className="rounded border border-[#8E1B24] bg-[#0B0B0B] px-2 py-0.5 font-mono text-[10px]">
+                        <span className="rounded border border-[#EDD9B5]/30 bg-[#081822] px-2 py-0.5 font-mono text-[10px]">
                           {a.action}
                         </span>{' '}
-                        <span className="ml-2 text-[#FAF4F2]">
+                        <span className="ml-2 text-[#F7F4EC]">
                           {String(a.changes?.['summary'] || a.entity_type)}
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] text-[#C9A9AC]">{formatDateTime(a.created_at)}</span>
+                      <span className="font-mono text-[11px] text-[#9DB3BF]">{formatDateTime(a.created_at)}</span>
                     </div>
                   ))}
                 </div>
@@ -799,7 +799,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
           {/* 2. CUSTOMERS & GDPR */}
           {section === 'customers' && (
             <div className="space-y-5">
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="font-display text-2xl font-extrabold">Customers & GDPR Consents</h2>
                   <div className="flex flex-wrap gap-2">
@@ -808,12 +808,12 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       value={custQuery}
                       onChange={(e) => setCustQuery(e.target.value)}
                       placeholder="Search name, email, ref code..."
-                      className="rounded-full border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-4 py-1.5 text-xs text-[#FAF4F2]"
+                      className="rounded-full border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-4 py-1.5 text-xs text-[#F7F4EC]"
                     />
                     <select
                       value={segmentFilter}
                       onChange={(e) => setSegmentFilter(e.target.value)}
-                      className="rounded-full border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-1.5 text-xs text-[#FAF4F2]"
+                      className="rounded-full border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-1.5 text-xs text-[#F7F4EC]"
                     >
                       <option value="all">All members ({snap.customers.length})</option>
                       <option value="regulars">Regulars (5+ visits)</option>
@@ -825,7 +825,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
                 <div className="mt-5 overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b-[1.5px] border-[#8E1B24] font-mono text-[11px] uppercase text-[#C9A9AC]">
+                    <thead className="border-b-[1.5px] border-[#EDD9B5]/30 font-mono text-[11px] uppercase text-[#9DB3BF]">
                       <tr>
                         <th className="py-2.5 pr-3">Customer</th>
                         <th className="py-2.5 pr-3">Visits / Spend</th>
@@ -833,18 +833,18 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         <th className="py-2.5 text-right">GDPR</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#6B1118]">
+                    <tbody className="divide-y divide-[#EDD9B5]/15">
                       {filteredCustomers.map((c) => (
-                        <tr key={c.id} className={selectedCustId === c.id ? 'bg-[#0B0B0B]' : ''}>
+                        <tr key={c.id} className={selectedCustId === c.id ? 'bg-[#081822]' : ''}>
                           <td className="py-3 pr-3">
                             <button
                               type="button"
                               onClick={() => setSelectedCustId(c.id)}
-                              className="text-left font-bold text-[#FAF4F2] hover:underline cursor-pointer"
+                              className="text-left font-bold text-[#F7F4EC] hover:underline cursor-pointer"
                             >
                               {customerDisplayName(c)}
                             </button>
-                            <div className="font-mono text-[11px] text-[#C9A9AC]">
+                            <div className="font-mono text-[11px] text-[#9DB3BF]">
                               {c.email || 'Erased PII'} · Ref {c.referral_code}
                             </div>
                           </td>
@@ -853,13 +853,13 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           </td>
                           <td className="py-3 pr-3">
                             <div className="flex flex-wrap gap-1 font-mono text-[10px]">
-                              <span className={`rounded border px-2 py-0.5 ${c.push_opt_in ? 'border-[#FAF4F2] bg-[#8E1B24]' : 'border-[#6B1118] text-[#C9A9AC]'}`}>
+                              <span className={`rounded border px-2 py-0.5 ${c.push_opt_in ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] font-bold' : 'border-[#EDD9B5]/20 text-[#9DB3BF]'}`}>
                                 Wallet
                               </span>
-                              <span className={`rounded border px-2 py-0.5 ${c.email_opt_in ? 'border-[#FAF4F2] bg-[#8E1B24]' : 'border-[#6B1118] text-[#C9A9AC]'}`}>
+                              <span className={`rounded border px-2 py-0.5 ${c.email_opt_in ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] font-bold' : 'border-[#EDD9B5]/20 text-[#9DB3BF]'}`}>
                                 Email
                               </span>
-                              <span className={`rounded border px-2 py-0.5 ${c.sms_opt_in ? 'border-[#FAF4F2] bg-[#8E1B24]' : 'border-[#6B1118] text-[#C9A9AC]'}`}>
+                              <span className={`rounded border px-2 py-0.5 ${c.sms_opt_in ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] font-bold' : 'border-[#EDD9B5]/20 text-[#9DB3BF]'}`}>
                                 SMS
                               </span>
                             </div>
@@ -879,7 +879,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                                     setBanner(`GDPR export completed for ${customerDisplayName(c)}.`);
                                   }
                                 }}
-                                className="rounded-full border border-[#FAF4F2] px-2.5 py-1 font-mono text-[10px] hover:bg-[#8E1B24] cursor-pointer"
+                                className="rounded-full border border-[#EDD9B5]/45 px-2.5 py-1 font-mono text-[10px] text-[#F7F4EC] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
                               >
                                 Export
                               </button>
@@ -894,7 +894,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                                     });
                                     if (out) setBanner('Customer PII anonymized via GDPR data_requests while preserving ledger integrity.');
                                   }}
-                                  className="rounded-full border border-[#8E1B24] px-2.5 py-1 font-mono text-[10px] text-[#C9A9AC] hover:bg-[#8E1B24] hover:text-[#FAF4F2] cursor-pointer"
+                                  className="rounded-full border border-[#EDD9B5]/30 px-2.5 py-1 font-mono text-[10px] text-[#9DB3BF] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
                                 >
                                   Erase
                                 </button>
@@ -908,18 +908,18 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 </div>
 
                 {gdprExportJson && (
-                  <div className="mt-5 rounded-[14px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] p-4">
+                  <div className="mt-5 rounded-[14px] border-[1.5px] border-[#EDD9B5]/45 bg-[#081822] p-4">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold">GDPR Subject Data Bundle</span>
                       <button
                         type="button"
                         onClick={() => setGdprExportJson(null)}
-                        className="font-mono text-xs text-[#C9A9AC] cursor-pointer"
+                        className="font-mono text-xs text-[#9DB3BF] cursor-pointer"
                       >
                         Close
                       </button>
                     </div>
-                    <pre className="mt-2 max-h-48 overflow-auto font-mono text-[11px] text-[#C9A9AC]">
+                    <pre className="mt-2 max-h-48 overflow-auto font-mono text-[11px] text-[#9DB3BF]">
                       {gdprExportJson}
                     </pre>
                   </div>
@@ -931,27 +931,27 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
           {/* 3. PROGRAMS */}
           {section === 'programs' && (
             <div className="space-y-6">
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
                 <h2 className="font-display text-2xl font-extrabold">Active Loyalty Programs</h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   {snap.programs.map((p) => (
-                    <div key={p.id} className="rounded-[16px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] p-4">
+                    <div key={p.id} className="rounded-[16px] border-[1.5px] border-[#EDD9B5]/20 bg-[#081822] p-4">
                       <div className="flex items-center justify-between">
-                        <span className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-2.5 py-0.5 font-mono text-[10px] uppercase">
+                        <span className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-2.5 py-0.5 font-mono text-[10px] uppercase">
                           {p.config.pass_layout || p.type}
                         </span>
-                        <span className="font-mono text-[11px] text-[#C9A9AC]">
+                        <span className="font-mono text-[11px] text-[#9DB3BF]">
                           Cooldown {p.min_seconds_between_earns}s · Max {p.max_earns_per_day ?? '∞'}/day
                         </span>
                       </div>
                       <h3 className="mt-2 font-display text-lg font-bold">{p.name}</h3>
-                      <p className="mt-1 text-xs text-[#C9A9AC]">{p.config.reward_title || p.description}</p>
+                      <p className="mt-1 text-xs text-[#9DB3BF]">{p.config.reward_title || p.description}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
                 <h3 className="font-display text-lg font-bold">Create New Program & Wallet Card</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <input
@@ -959,12 +959,12 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     value={newProgName}
                     onChange={(e) => setNewProgName(e.target.value)}
                     placeholder="Program name"
-                    className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2 text-xs text-[#FAF4F2]"
+                    className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2 text-xs text-[#F7F4EC]"
                   />
                   <select
                     value={newProgLayout}
                     onChange={(e) => setNewProgLayout(e.target.value as PassLayout)}
-                    className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2 text-xs text-[#FAF4F2]"
+                    className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2 text-xs text-[#F7F4EC]"
                   >
                     <option value="stamp">Stamp Card</option>
                     <option value="points">Points Ledger</option>
@@ -979,14 +979,14 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     value={newProgReward}
                     onChange={(e) => setNewProgReward(e.target.value)}
                     placeholder="Reward headline"
-                    className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2 text-xs text-[#FAF4F2]"
+                    className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2 text-xs text-[#F7F4EC]"
                   />
                   <input
                     type="number"
                     min={1}
                     value={newProgTarget}
                     onChange={(e) => setNewProgTarget(Number(e.target.value))}
-                    className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-2 text-xs text-[#FAF4F2]"
+                    className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-2 text-xs text-[#F7F4EC]"
                   />
                 </div>
                 <button
@@ -1001,7 +1001,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     });
                     if (out) setBanner(`Created program "${newProgName}" and published initial card design.`);
                   }}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-5 py-2 text-xs font-bold hover:bg-[#F4E4C8] hover:text-[#081822] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Program
                 </button>
@@ -1012,13 +1012,13 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
           {/* 4. CARD DESIGNER */}
           {section === 'designer' && selectedDesign && (
             <div className="grid gap-6 lg:grid-cols-12 items-start">
-              <div className="space-y-5 lg:col-span-7 rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+              <div className="space-y-5 lg:col-span-7 rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-display text-2xl font-extrabold">Wallet Card Designer</h2>
                   <select
                     value={selectedDesign.id}
                     onChange={(e) => setSelectedDesignId(e.target.value)}
-                    className="rounded-full border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3.5 py-1.5 text-xs text-[#FAF4F2]"
+                    className="rounded-full border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3.5 py-1.5 text-xs text-[#F7F4EC]"
                   >
                     {snap.card_designs.map((d) => (
                       <option key={d.id} value={d.id}>
@@ -1029,12 +1029,12 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 </div>
 
                 {/* Layout mode selector with Scale gate */}
-                <div className="rounded-[14px] border-[1.5px] border-[#6B1118] bg-[#0B0B0B] p-4">
+                <div className="rounded-[14px] border-[1.5px] border-[#EDD9B5]/20 bg-[#081822] p-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs uppercase text-[#C9A9AC]">Layout Mode</span>
+                    <span className="font-mono text-xs uppercase text-[#9DB3BF]">Layout Mode</span>
                     {!customLayoutAllowed && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#C9A9AC]">
-                        <Lock className="h-3 w-3 text-[#8E1B24]" /> Custom requires Scale plan
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#9DB3BF]">
+                        <Lock className="h-3 w-3 text-[#EDD9B5]" /> Custom requires Scale plan
                       </span>
                     )}
                   </div>
@@ -1056,8 +1056,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         }}
                         className={`rounded-[12px] border-[1.5px] py-2 text-xs font-bold capitalize cursor-pointer ${
                           dLayoutMode === mode
-                            ? 'border-[#FAF4F2] bg-[#8E1B24]'
-                            : 'border-[#6B1118] bg-[#151011] text-[#C9A9AC]'
+                            ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] font-bold'
+                            : 'border-[#EDD9B5]/20 bg-[#102836] text-[#9DB3BF]'
                         }`}
                       >
                         {mode} Mode {mode === 'custom' && !customLayoutAllowed ? '(Scale)' : ''}
@@ -1068,16 +1068,16 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
                 <div className="grid gap-3 sm:grid-cols-2 text-xs">
                   <label className="block">
-                    <span className="text-[#C9A9AC]">Pass Background Color</span>
+                    <span className="text-[#9DB3BF]">Pass Background Color</span>
                     <div className="mt-1.5 flex gap-2">
-                      {['#0B0B0B', '#151011', '#8E1B24', '#6B1118'].map((col) => (
+                      {['#102836', '#081822', '#132F3F', '#0B1E29'].map((col) => (
                         <button
                           key={col}
                           type="button"
                           onClick={() => setDBg(col)}
                           style={{ backgroundColor: col }}
                           className={`h-8 w-8 rounded-full border-[1.5px] cursor-pointer ${
-                            dBg.toUpperCase() === col ? 'border-[#FAF4F2]' : 'border-[#6B1118]'
+                            dBg.toUpperCase() === col ? 'border-[#EDD9B5]/45' : 'border-[#EDD9B5]/20'
                           }`}
                           aria-label={`Set color ${col}`}
                         />
@@ -1085,11 +1085,11 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     </div>
                   </label>
                   <label className="block">
-                    <span className="text-[#C9A9AC]">Strip SVG Pattern</span>
+                    <span className="text-[#9DB3BF]">Strip SVG Pattern</span>
                     <select
                       value={dOverlay}
                       onChange={(e) => setDOverlay(e.target.value as 'dots' | 'hatch' | 'grid' | 'solid')}
-                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-[#FAF4F2]"
+                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-[#F7F4EC]"
                     >
                       <option value="dots">Dots Matrix</option>
                       <option value="hatch">Diagonal Hatch</option>
@@ -1098,37 +1098,37 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     </select>
                   </label>
                   <label className="block">
-                    <span className="text-[#C9A9AC]">Logo Text</span>
+                    <span className="text-[#9DB3BF]">Logo Text</span>
                     <input
                       type="text"
                       value={dLogoText}
                       onChange={(e) => setDLogoText(e.target.value)}
-                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-[#FAF4F2]"
+                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-[#F7F4EC]"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[#C9A9AC]">Header Location Label</span>
+                    <span className="text-[#9DB3BF]">Header Location Label</span>
                     <input
                       type="text"
                       value={dHeader}
                       onChange={(e) => setDHeader(e.target.value)}
-                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-[#FAF4F2]"
+                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-[#F7F4EC]"
                     />
                   </label>
                   <label className="block sm:col-span-2">
-                    <span className="text-[#C9A9AC]">Back-of-Pass Terms</span>
+                    <span className="text-[#9DB3BF]">Back-of-Pass Terms</span>
                     <input
                       type="text"
                       value={dFooter}
                       onChange={(e) => setDFooter(e.target.value)}
-                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-[#FAF4F2]"
+                      className="mt-1.5 w-full rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-[#F7F4EC]"
                     />
                   </label>
                 </div>
 
                 {dLayoutMode === 'custom' && (
-                  <div className="rounded-[12px] border-[1.5px] border-[#FAF4F2] bg-[#0B0B0B] p-3 text-xs space-y-2">
-                    <div className="font-mono text-[10px] uppercase text-[#C9A9AC]">Custom Layout Fields (Saved in layout_config)</div>
+                  <div className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/45 bg-[#081822] p-3 text-xs space-y-2">
+                    <div className="font-mono text-[10px] uppercase text-[#9DB3BF]">Custom Layout Fields (Saved in layout_config)</div>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={dShowTierBadge} onChange={(e) => setDShowTierBadge(e.target.checked)} />
                       <span>Show pass type & completed rounds badge</span>
@@ -1165,31 +1165,31 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       setBanner(`Published Card Design v${out.version.version}. Apply below to push to existing passes.`);
                     }
                   }}
-                  className="w-full rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] py-3 text-xs font-bold hover:bg-[#FAF4F2] hover:text-[#0B0B0B] cursor-pointer"
+                  className="w-full rounded-full border-[1.5px] border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] py-3 text-xs font-bold hover:bg-[#F4E4C8] hover:text-[#081822] cursor-pointer"
                 >
                   Publish New Design Version
                 </button>
 
                 {/* Version History */}
-                <div className="border-t border-[#6B1118] pt-4">
-                  <div className="font-mono text-xs uppercase text-[#C9A9AC]">Published Version History</div>
+                <div className="border-t border-[#EDD9B5]/20 pt-4">
+                  <div className="font-mono text-xs uppercase text-[#9DB3BF]">Published Version History</div>
                   <div className="mt-2.5 space-y-2">
                     {snap.card_design_versions
                       .filter((v) => v.design_id === selectedDesign.id)
                       .slice()
                       .reverse()
                       .map((v) => (
-                        <div key={v.id} className="flex items-center justify-between rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] p-3 text-xs">
+                        <div key={v.id} className="flex items-center justify-between rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] p-3 text-xs">
                           <div>
                             <div className="font-mono font-bold">
                               v{v.version} · {v.snapshot.layout_mode} · {v.rollout_status}
                             </div>
-                            <div className="text-[#C9A9AC]">{v.note || formatDateTime(v.published_at)}</div>
+                            <div className="text-[#9DB3BF]">{v.note || formatDateTime(v.published_at)}</div>
                           </div>
                           <button
                             type="button"
                             onClick={() => setApplyModalVersionId(v.id)}
-                            className="rounded-full border border-[#FAF4F2] px-3 py-1 font-mono text-[10px] hover:bg-[#8E1B24] cursor-pointer"
+                            className="rounded-full border border-[#EDD9B5]/45 px-3 py-1 font-mono text-[10px] text-[#F7F4EC] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
                           >
                             Apply to existing cards
                           </button>
@@ -1217,17 +1217,17 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
               </div>
 
               {applyModalVersionId && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0B0B]/85 p-4">
-                  <div className="max-w-md rounded-[20px] border-[1.5px] border-[#FAF4F2] bg-[#151011] p-6 pm-shadow-red">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#081822]/85 p-4">
+                  <div className="max-w-md rounded-[20px] border-[1.5px] border-[#EDD9B5]/45 bg-[#102836] p-6 pm-shadow-black">
                     <h3 className="font-display text-xl font-bold">Push pass design update to existing wallets?</h3>
-                    <p className="mt-2 text-xs text-[#C9A9AC]">
+                    <p className="mt-2 text-xs text-[#9DB3BF]">
                       This increments APNs & Google Wallet push tags for all active cards bound to this design.
                     </p>
                     <div className="mt-5 flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setApplyModalVersionId(null)}
-                        className="rounded-full border border-[#FAF4F2] px-4 py-2 text-xs font-semibold cursor-pointer"
+                        className="rounded-full border border-[#EDD9B5]/45 px-4 py-2 text-xs font-semibold cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -1240,7 +1240,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           const out = await apiMutate(`/api/designs/${vId}/apply`, 'POST');
                           if (out) setBanner(`Updated ${out.updatedCardsCount} active wallet passes.`);
                         }}
-                        className="rounded-full border border-[#0B0B0B] bg-[#FAF4F2] px-5 py-2 text-xs font-bold text-[#0B0B0B] cursor-pointer"
+                        className="rounded-full bg-[#EDD9B5] px-5 py-2 text-xs font-bold text-[#081822] hover:bg-[#F4E4C8] cursor-pointer"
                       >
                         Confirm Push
                       </button>
@@ -1253,11 +1253,11 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 5. COUPONS */}
           {section === 'coupons' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-5">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-5">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-2xl font-extrabold">Coupons & Promo Codes</h2>
                 {!couponsAllowed && (
-                  <span className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-3 py-1 font-mono text-[10px]">
+                  <span className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-3 py-1 font-mono text-[10px]">
                     Starter+ Required
                   </span>
                 )}
@@ -1268,21 +1268,21 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   value={cpnCode}
                   onChange={(e) => setCpnCode(e.target.value)}
                   placeholder="CODE"
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 font-mono text-xs uppercase"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 font-mono text-xs uppercase"
                 />
                 <input
                   type="text"
                   value={cpnName}
                   onChange={(e) => setCpnName(e.target.value)}
                   placeholder="Offer title"
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
                   value={cpnTerms}
                   onChange={(e) => setCpnTerms(e.target.value)}
                   placeholder="Terms"
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 />
               </div>
               <button
@@ -1297,20 +1297,20 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   });
                   if (out) setBanner(`Issued coupon ${out.coupon.code}`);
                 }}
-                className="rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold cursor-pointer"
+                className="rounded-full border-[1.5px] border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-5 py-2 text-xs font-bold cursor-pointer"
               >
                 Create & Issue Coupon
               </button>
               <div className="grid gap-3 sm:grid-cols-2">
                 {snap.coupons.map((c) => (
-                  <div key={c.id} className="rounded-[14px] border border-[#6B1118] bg-[#0B0B0B] p-4 flex items-center justify-between">
+                  <div key={c.id} className="rounded-[14px] border border-[#EDD9B5]/20 bg-[#081822] p-4 flex items-center justify-between">
                     <div>
                       <div className="font-mono text-sm font-bold">{c.code}</div>
-                      <div className="text-xs text-[#C9A9AC]">
+                      <div className="text-xs text-[#9DB3BF]">
                         {c.reason} · {formatShortDate(c.issued_at)}
                       </div>
                     </div>
-                    <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase ${c.status === 'issued' ? 'border-[#FAF4F2] bg-[#8E1B24]' : 'border-[#6B1118] text-[#C9A9AC]'}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase ${c.status === 'issued' ? 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] font-bold' : 'border-[#EDD9B5]/20 text-[#9DB3BF]'}`}>
                       {c.status}
                     </span>
                   </div>
@@ -1321,7 +1321,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 6. CAMPAIGNS */}
           {section === 'campaigns' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-5">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-5">
               <h2 className="font-display text-2xl font-extrabold">Campaigns & Wallet Push Automations</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
@@ -1329,12 +1329,12 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   value={cmpName}
                   onChange={(e) => setCmpName(e.target.value)}
                   placeholder="Campaign title"
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 />
                 <select
                   value={cmpKind}
                   onChange={(e) => setCmpKind(e.target.value as 'one_off' | 'automation')}
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 >
                   <option value="one_off">One-off Broadcast</option>
                   <option value="automation">Triggered Automation</option>
@@ -1342,7 +1342,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 <select
                   value={cmpChannel}
                   onChange={(e) => setCmpChannel(e.target.value as ChannelType)}
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 >
                   <option value="wallet_push">Wallet Lock-Screen Push (Free)</option>
                   <option value="email">Email</option>
@@ -1351,7 +1351,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 <select
                   value={cmpSegmentId}
                   onChange={(e) => setCmpSegmentId(e.target.value)}
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 >
                   {snap.segments.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -1363,13 +1363,13 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   type="text"
                   value={cmpSubject}
                   onChange={(e) => setCmpSubject(e.target.value)}
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs sm:col-span-2"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs sm:col-span-2"
                 />
                 <textarea
                   value={cmpBody}
                   onChange={(e) => setCmpBody(e.target.value)}
                   rows={2}
-                  className="rounded-[12px] border-[1.5px] border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs sm:col-span-2"
+                  className="rounded-[12px] border-[1.5px] border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs sm:col-span-2"
                 />
               </div>
               <button
@@ -1386,17 +1386,17 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   });
                   if (out) setBanner(`Saved campaign "${cmpName}" with opt-out & send-window rules.`);
                 }}
-                className="rounded-full border-[1.5px] border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold cursor-pointer"
+                className="rounded-full border-[1.5px] border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-5 py-2 text-xs font-bold cursor-pointer"
               >
                 Create Campaign
               </button>
 
               <div className="space-y-3">
                 {snap.campaigns.map((c) => (
-                  <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#6B1118] bg-[#0B0B0B] p-4 text-xs">
+                  <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#EDD9B5]/20 bg-[#081822] p-4 text-xs">
                     <div>
                       <div className="font-display text-base font-bold">{c.name}</div>
-                      <div className="font-mono text-[11px] text-[#C9A9AC]">
+                      <div className="font-mono text-[11px] text-[#9DB3BF]">
                         {c.channel} · {c.kind} · window {c.send_window?.from}-{c.send_window?.to} · cooldown {c.cooldown_days ?? 7}d
                       </div>
                     </div>
@@ -1409,7 +1409,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           setBanner(`Delivered ${out.sentCount} messages (skipped ${out.skippedOptOut} opted-out members).`);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-4 py-1.5 font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-4 py-1.5 font-bold cursor-pointer"
                     >
                       <Send className="h-3 w-3" /> Send Now
                     </button>
@@ -1421,7 +1421,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 7. INBOX */}
           {section === 'inbox' && (
-            <div className="grid gap-5 rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 sm:grid-cols-12">
+            <div className="grid gap-5 rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 sm:grid-cols-12">
               <div className="space-y-2 sm:col-span-5">
                 <h2 className="font-display text-xl font-bold">Member Conversations</h2>
                 {snap.conversations.map((conv) => {
@@ -1432,7 +1432,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       type="button"
                       onClick={() => setActiveConvId(conv.id)}
                       className={`w-full rounded-[14px] border-[1.5px] p-3 text-left text-xs cursor-pointer ${
-                        activeConvId === conv.id ? 'border-[#FAF4F2] bg-[#8E1B24]' : 'border-[#6B1118] bg-[#0B0B0B]'
+                        activeConvId === conv.id ? 'border-[#EDD9B5] bg-[#132F3F] text-[#EDD9B5]' : 'border-[#EDD9B5]/20 bg-[#081822] text-[#F7F4EC]'
                       }`}
                     >
                       <div className="font-bold">{customerDisplayName(cust)}</div>
@@ -1443,7 +1443,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   );
                 })}
               </div>
-              <div className="flex flex-col justify-between rounded-[16px] border border-[#6B1118] bg-[#0B0B0B] p-4 sm:col-span-7">
+              <div className="flex flex-col justify-between rounded-[16px] border border-[#EDD9B5]/20 bg-[#081822] p-4 sm:col-span-7">
                 <div className="space-y-2.5 max-h-72 overflow-y-auto">
                   {snap.conversation_messages
                     .filter((m) => m.conversation_id === activeConvId)
@@ -1452,8 +1452,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         key={m.id}
                         className={`rounded-[12px] p-3 text-xs ${
                           m.direction === 'out'
-                            ? 'ml-8 bg-[#8E1B24] text-[#FAF4F2]'
-                            : 'mr-8 border border-[#6B1118] bg-[#151011]'
+                            ? 'ml-8 bg-[#EDD9B5] text-[#081822] font-medium'
+                            : 'mr-8 border border-[#EDD9B5]/20 bg-[#102836]'
                         }`}
                       >
                         <div>{m.body}</div>
@@ -1468,7 +1468,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       value={replyBody}
                       onChange={(e) => setReplyBody(e.target.value)}
                       placeholder="Write reply..."
-                      className="flex-1 rounded-full border border-[#8E1B24] bg-[#151011] px-4 py-2 text-xs text-[#FAF4F2]"
+                      className="flex-1 rounded-full border border-[#EDD9B5]/30 bg-[#102836] px-4 py-2 text-xs text-[#F7F4EC]"
                     />
                     <button
                       type="button"
@@ -1479,7 +1479,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         });
                         if (out) setReplyBody('');
                       }}
-                      className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-4 py-2 text-xs font-bold cursor-pointer"
+                      className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-4 py-2 text-xs font-bold cursor-pointer"
                     >
                       Reply
                     </button>
@@ -1491,28 +1491,28 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 8. REVIEWS */}
           {section === 'reviews' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-5">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-5">
               <h2 className="font-display text-2xl font-extrabold">Google Review Capture & Surveys</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {snap.review_settings.map((rs) => {
                   const loc = snap.locations.find((l) => l.id === rs.location_id);
                   return (
-                    <div key={rs.location_id} className="rounded-[14px] border border-[#6B1118] bg-[#0B0B0B] p-4 text-xs">
+                    <div key={rs.location_id} className="rounded-[14px] border border-[#EDD9B5]/20 bg-[#081822] p-4 text-xs">
                       <div className="font-bold">{loc?.name || 'Location'}</div>
-                      <div className="mt-1 font-mono text-[11px] text-[#C9A9AC]">
+                      <div className="mt-1 font-mono text-[11px] text-[#9DB3BF]">
                         Trigger: {rs.trigger_event} · Happy-only routing: {rs.only_if_happy ? 'On (4-5★)' : 'Off'}
                       </div>
-                      <div className="mt-2 truncate font-mono text-[11px] text-[#FAF4F2]">{rs.review_url}</div>
+                      <div className="mt-2 truncate font-mono text-[11px] text-[#F7F4EC]">{rs.review_url}</div>
                     </div>
                   );
                 })}
               </div>
               <div className="space-y-2">
-                <div className="font-mono text-xs uppercase text-[#C9A9AC]">Recent Ratings</div>
+                <div className="font-mono text-xs uppercase text-[#9DB3BF]">Recent Ratings</div>
                 {snap.review_requests.map((r) => (
-                  <div key={r.id} className="flex items-center justify-between rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] px-4 py-2.5 text-xs">
+                  <div key={r.id} className="flex items-center justify-between rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] px-4 py-2.5 text-xs">
                     <span>Rating: {r.internal_rating ?? '-'} / 5 ★</span>
-                    <span className="font-mono text-[11px] text-[#C9A9AC]">
+                    <span className="font-mono text-[11px] text-[#9DB3BF]">
                       {r.clicked_at ? 'Routed to Google' : 'Private Manager Feedback'}
                     </span>
                   </div>
@@ -1523,31 +1523,31 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 9. BOOKINGS */}
           {section === 'bookings' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-4">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-4">
               <h2 className="font-display text-2xl font-extrabold">Reservations & Tasting Sessions</h2>
               <div className="space-y-2.5">
                 {snap.bookings.map((b) => {
                   const cust = snap.customers.find((c) => c.id === b.customer_id);
                   const svc = snap.services.find((s) => s.id === b.service_id);
                   return (
-                    <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#6B1118] bg-[#0B0B0B] p-4 text-xs">
+                    <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#EDD9B5]/20 bg-[#081822] p-4 text-xs">
                       <div>
                         <div className="font-bold">
                           {customerDisplayName(cust)} · {svc?.name || 'Reservation'} (Party {b.party_size})
                         </div>
-                        <div className="font-mono text-[11px] text-[#C9A9AC]">
+                        <div className="font-mono text-[11px] text-[#9DB3BF]">
                           {formatDateTime(b.starts_at)} · {b.notes}
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-2.5 py-0.5 font-mono text-[10px] uppercase">
+                        <span className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-2.5 py-0.5 font-mono text-[10px] uppercase">
                           {b.status}
                         </span>
                         {b.status === 'confirmed' && (
                           <button
                             type="button"
                             onClick={() => void apiMutate(`/api/bookings/${b.id}`, 'PATCH', { status: 'completed' })}
-                            className="rounded-full border border-[#FAF4F2] px-3 py-1 text-[10px] font-bold hover:bg-[#8E1B24] cursor-pointer"
+                            className="rounded-full border border-[#EDD9B5]/45 px-3 py-1 text-[10px] font-bold text-[#F7F4EC] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
                           >
                             Mark Completed
                           </button>
@@ -1562,7 +1562,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 10. SHOP */}
           {section === 'shop' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-5">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-5">
               <h2 className="font-display text-2xl font-extrabold">Online Shop, Gift Cards & Orders</h2>
               <div className="grid gap-3 sm:grid-cols-3">
                 <input
@@ -1570,12 +1570,12 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   value={newProdName}
                   onChange={(e) => setNewProdName(e.target.value)}
                   placeholder="Product name"
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 />
                 <select
                   value={newProdKind}
                   onChange={(e) => setNewProdKind(e.target.value as 'gift_card' | 'membership' | 'prepaid_bundle' | 'item')}
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 text-xs"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 text-xs"
                 >
                   <option value="gift_card">Digital Gift Card</option>
                   <option value="prepaid_bundle">Prepaid Multipass Bundle</option>
@@ -1588,7 +1588,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     step="1"
                     value={newProdPrice}
                     onChange={(e) => setNewProdPrice(e.target.value)}
-                    className="w-24 rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 font-mono text-xs"
+                    className="w-24 rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 font-mono text-xs"
                   />
                   <button
                     type="button"
@@ -1604,7 +1604,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         setBanner('Added product to storefront.');
                       }
                     }}
-                    className="flex-1 rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-4 py-2 text-xs font-bold cursor-pointer"
+                    className="flex-1 rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-4 py-2 text-xs font-bold cursor-pointer"
                   >
                     Add
                   </button>
@@ -1613,19 +1613,19 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
               <div className="grid gap-3 sm:grid-cols-3">
                 {snap.products.map((p) => (
-                  <div key={p.id} className="rounded-[14px] border border-[#6B1118] bg-[#0B0B0B] p-4 text-xs">
-                    <div className="font-mono text-[10px] uppercase text-[#C9A9AC]">{p.kind.replaceAll('_', ' ')}</div>
+                  <div key={p.id} className="rounded-[14px] border border-[#EDD9B5]/20 bg-[#081822] p-4 text-xs">
+                    <div className="font-mono text-[10px] uppercase text-[#9DB3BF]">{p.kind.replaceAll('_', ' ')}</div>
                     <div className="mt-1 font-display text-sm font-bold">{p.name}</div>
                     <div className="mt-2 font-mono text-base font-extrabold">{formatMoney(p.price_minor, p.currency)}</div>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-[#6B1118] pt-4">
-                <div className="font-mono text-xs uppercase text-[#C9A9AC]">Recent Orders ({snap.orders.length})</div>
+              <div className="border-t border-[#EDD9B5]/20 pt-4">
+                <div className="font-mono text-xs uppercase text-[#9DB3BF]">Recent Orders ({snap.orders.length})</div>
                 <div className="mt-2 space-y-2">
                   {snap.orders.map((o) => (
-                    <div key={o.id} className="flex items-center justify-between rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] px-4 py-2 text-xs">
+                    <div key={o.id} className="flex items-center justify-between rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] px-4 py-2 text-xs">
                       <span>
                         {o.buyer_email} · <code className="font-mono text-[11px]">{o.stripe_payment_intent}</code>
                       </span>
@@ -1641,7 +1641,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 11. MINIAPP */}
           {section === 'miniapp' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-4">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-4">
               <h2 className="font-display text-2xl font-extrabold">Customer Mini-App & News Feed</h2>
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <input
@@ -1649,35 +1649,35 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   value={miniTitle}
                   onChange={(e) => setMiniTitle(e.target.value)}
                   placeholder="Headline"
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2"
                 />
                 <input
                   type="text"
                   value={miniHours}
                   onChange={(e) => setMiniHours(e.target.value)}
                   placeholder="Opening hours"
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2"
                 />
                 <input
                   type="text"
                   value={miniTagline}
                   onChange={(e) => setMiniTagline(e.target.value)}
                   placeholder="Tagline"
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 sm:col-span-2"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 sm:col-span-2"
                 />
                 <input
                   type="text"
                   value={newsTitle}
                   onChange={(e) => setNewsTitle(e.target.value)}
                   placeholder="Optional new announcement title"
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2"
                 />
                 <input
                   type="text"
                   value={newsBody}
                   onChange={(e) => setNewsBody(e.target.value)}
                   placeholder="Announcement body"
-                  className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2"
+                  className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2"
                 />
               </div>
               <button
@@ -1696,7 +1696,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     setBanner('Updated mini-app profile and news feed.');
                   }
                 }}
-                className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold cursor-pointer"
+                className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-5 py-2 text-xs font-bold cursor-pointer"
               >
                 Save Mini-App
               </button>
@@ -1705,8 +1705,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 12. QR CODES */}
           {section === 'qr' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 grid gap-6 sm:grid-cols-2 items-center">
-              <div className="mx-auto rounded-[18px] border-[1.5px] border-[#FAF4F2] bg-[#FAF4F2] p-4">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 grid gap-6 sm:grid-cols-2 items-center">
+              <div className="mx-auto rounded-[18px] border border-[#EDD9B5] bg-[#F7F4EC] p-4">
                 <img
                   src={`/api/qr/svg?text=${encodeURIComponent(joinUrl)}`}
                   alt="Counter Join QR"
@@ -1715,7 +1715,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
               </div>
               <div className="space-y-3">
                 <h2 className="font-display text-2xl font-extrabold">Counter QR Poster Studio</h2>
-                <p className="text-xs text-[#C9A9AC]">
+                <p className="text-xs text-[#9DB3BF]">
                   Every poster routes to your tenant-scoped Apple & Google Wallet join URL without app downloads.
                 </p>
                 <button
@@ -1729,7 +1729,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       variant: 'poster',
                     })
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#FAF4F2] bg-[#8E1B24] py-2.5 text-xs font-bold cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] py-2.5 text-xs font-bold cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" /> Export Counter Poster PNG
                 </button>
@@ -1744,7 +1744,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       variant: 'story',
                     })
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#FAF4F2] bg-[#0B0B0B] py-2.5 text-xs font-bold cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#EDD9B5]/45 bg-[#081822] py-2.5 text-xs font-bold cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" /> Export 9:16 Instagram Story PNG
                 </button>
@@ -1758,7 +1758,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                       joinUrl,
                     })
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#0B0B0B] bg-[#FAF4F2] py-2.5 text-xs font-bold text-[#0B0B0B] cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#EDD9B5]/45 bg-[#081822] py-2.5 text-xs font-bold text-[#F7F4EC] hover:border-[#EDD9B5] cursor-pointer"
                 >
                   <FileText className="h-3.5 w-3.5" /> Download Printable HTML/PDF
                 </button>
@@ -1769,15 +1769,15 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
           {/* 13. STAFF & LOCATIONS */}
           {section === 'staff' && (
             <div className="space-y-6">
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-4">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-xl font-bold">Locations ({snap.locations.length} / {getIntLim('max_locations') ?? '∞'})</h2>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-3 text-xs">
-                  <input type="text" value={newLocName} onChange={(e) => setNewLocName(e.target.value)} placeholder="Location name" className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2" />
-                  <input type="text" value={newLocAddr} onChange={(e) => setNewLocAddr(e.target.value)} placeholder="Street address" className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2" />
+                  <input type="text" value={newLocName} onChange={(e) => setNewLocName(e.target.value)} placeholder="Location name" className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2" />
+                  <input type="text" value={newLocAddr} onChange={(e) => setNewLocAddr(e.target.value)} placeholder="Street address" className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2" />
                   <div className="flex gap-2">
-                    <input type="text" value={newLocCity} onChange={(e) => setNewLocCity(e.target.value)} placeholder="City" className="flex-1 rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2" />
+                    <input type="text" value={newLocCity} onChange={(e) => setNewLocCity(e.target.value)} placeholder="City" className="flex-1 rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2" />
                     <button
                       type="button"
                       disabled={busy || !newLocName.trim()}
@@ -1794,7 +1794,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           setBanner('Added location.');
                         }
                       }}
-                      className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-4 py-2 font-bold cursor-pointer"
+                      className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-4 py-2 font-bold cursor-pointer"
                     >
                       Add
                     </button>
@@ -1802,9 +1802,9 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {snap.locations.map((l) => (
-                    <div key={l.id} className="rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] p-3 text-xs">
+                    <div key={l.id} className="rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] p-3 text-xs">
                       <div className="font-bold">{l.name}</div>
-                      <div className="text-[#C9A9AC]">
+                      <div className="text-[#9DB3BF]">
                         {l.address_line}, {l.city}
                       </div>
                     </div>
@@ -1812,12 +1812,12 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-4">
+              <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-4">
                 <h2 className="font-display text-xl font-bold">Staff & Scanner PINs ({snap.members.length} / {getIntLim('max_staff_users') ?? '∞'})</h2>
                 <div className="grid gap-3 sm:grid-cols-4 text-xs">
-                  <input type="text" value={newStaffName} onChange={(e) => setNewStaffName(e.target.value)} placeholder="Full name" className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2" />
-                  <input type="email" value={newStaffEmail} onChange={(e) => setNewStaffEmail(e.target.value)} placeholder="Email" className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2" />
-                  <input type="text" maxLength={6} value={newStaffPin} onChange={(e) => setNewStaffPin(e.target.value.replace(/\D/g, ''))} placeholder="4-digit PIN" className="rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 font-mono" />
+                  <input type="text" value={newStaffName} onChange={(e) => setNewStaffName(e.target.value)} placeholder="Full name" className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2" />
+                  <input type="email" value={newStaffEmail} onChange={(e) => setNewStaffEmail(e.target.value)} placeholder="Email" className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2" />
+                  <input type="text" maxLength={6} value={newStaffPin} onChange={(e) => setNewStaffPin(e.target.value.replace(/\D/g, ''))} placeholder="4-digit PIN" className="rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 font-mono" />
                   <button
                     type="button"
                     disabled={busy || !newStaffName.trim() || !newStaffEmail.trim()}
@@ -1835,19 +1835,19 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         setBanner('Added staff member.');
                       }
                     }}
-                    className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-4 py-2 font-bold cursor-pointer"
+                    className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-4 py-2 font-bold cursor-pointer"
                   >
                     Invite Staff
                   </button>
                 </div>
                 <div className="space-y-2">
                   {snap.members.map((m) => (
-                    <div key={m.user_id} className="flex items-center justify-between rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] px-4 py-2.5 text-xs">
+                    <div key={m.user_id} className="flex items-center justify-between rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] px-4 py-2.5 text-xs">
                       <div>
                         <span className="font-bold">{m.user_full_name || m.user_email}</span>
-                        <span className="ml-2 text-[#C9A9AC]">{m.user_email}</span>
+                        <span className="ml-2 text-[#9DB3BF]">{m.user_email}</span>
                       </div>
-                      <span className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-2.5 py-0.5 font-mono text-[10px] uppercase">
+                      <span className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-2.5 py-0.5 font-mono text-[10px] uppercase">
                         {m.role}
                       </span>
                     </div>
@@ -1859,11 +1859,11 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 14. WEBHOOKS */}
           {section === 'webhooks' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-4">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-2xl font-extrabold">Webhooks & POS Integrations</h2>
                 {!apiAllowed && (
-                  <span className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-3 py-1 font-mono text-[10px]">
+                  <span className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-3 py-1 font-mono text-[10px]">
                     Growth+ Required
                   </span>
                 )}
@@ -1873,7 +1873,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   type="url"
                   value={whUrl}
                   onChange={(e) => setWhUrl(e.target.value)}
-                  className="flex-1 rounded-[12px] border border-[#8E1B24] bg-[#0B0B0B] px-3 py-2 font-mono text-xs"
+                  className="flex-1 rounded-[12px] border border-[#EDD9B5]/30 bg-[#081822] px-3 py-2 font-mono text-xs"
                 />
                 <button
                   type="button"
@@ -1885,17 +1885,17 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     });
                     if (out) setBanner('Registered webhook endpoint.');
                   }}
-                  className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold cursor-pointer"
+                  className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-5 py-2 text-xs font-bold cursor-pointer"
                 >
                   Add Endpoint
                 </button>
               </div>
               <div className="space-y-2">
                 {snap.webhook_endpoints.map((w) => (
-                  <div key={w.id} className="flex items-center justify-between rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] p-3 text-xs">
+                  <div key={w.id} className="flex items-center justify-between rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] p-3 text-xs">
                     <div>
                       <div className="font-mono font-bold">{w.url}</div>
-                      <div className="text-[#C9A9AC]">Events: {w.events.join(', ')}</div>
+                      <div className="text-[#9DB3BF]">Events: {w.events.join(', ')}</div>
                     </div>
                     <button
                       type="button"
@@ -1903,7 +1903,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         const out = await apiMutate(`/api/webhooks/${w.id}/test`, 'POST');
                         if (out) setBanner(`Delivered webhook ping (HTTP ${out.delivery.response_code}).`);
                       }}
-                      className="rounded-full border border-[#FAF4F2] px-3 py-1 font-mono text-[10px] hover:bg-[#8E1B24] cursor-pointer"
+                      className="rounded-full border border-[#EDD9B5]/45 px-3 py-1 font-mono text-[10px] text-[#F7F4EC] hover:bg-[#EDD9B5] hover:text-[#081822] cursor-pointer"
                     >
                       Send Test Ping
                     </button>
@@ -1915,13 +1915,13 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 15. IMPORTS/EXPORTS */}
           {section === 'imports' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6 space-y-4">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6 space-y-4">
               <h2 className="font-display text-2xl font-extrabold">CSV Import & Data Jobs</h2>
               <textarea
                 rows={4}
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
-                className="w-full rounded-[14px] border border-[#8E1B24] bg-[#0B0B0B] p-3 font-mono text-xs text-[#FAF4F2]"
+                className="w-full rounded-[14px] border border-[#EDD9B5]/30 bg-[#081822] p-3 font-mono text-xs text-[#F7F4EC]"
               />
               <div className="flex flex-wrap gap-3">
                 <button
@@ -1941,7 +1941,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     const out = await apiMutate('/api/customers/import', 'POST', { rows });
                     if (out) setBanner(`Imported ${out.importedCount} customer record(s).`);
                   }}
-                  className="rounded-full border border-[#FAF4F2] bg-[#8E1B24] px-5 py-2 text-xs font-bold cursor-pointer"
+                  className="rounded-full border border-[#EDD9B5]/45 bg-[#EDD9B5] text-[#081822] px-5 py-2 text-xs font-bold cursor-pointer"
                 >
                   Run CSV Import
                 </button>
@@ -1955,18 +1955,18 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     a.download = `${snap.org.slug}-customers.json`;
                     a.click();
                   }}
-                  className="rounded-full border border-[#FAF4F2] bg-[#0B0B0B] px-5 py-2 text-xs font-bold cursor-pointer"
+                  className="rounded-full border border-[#EDD9B5]/45 bg-[#081822] px-5 py-2 text-xs font-bold cursor-pointer"
                 >
                   Download Customers JSON
                 </button>
               </div>
               <div className="space-y-2">
                 {snap.data_jobs.map((j) => (
-                  <div key={j.id} className="flex items-center justify-between rounded-[12px] border border-[#6B1118] bg-[#0B0B0B] px-4 py-2 text-xs">
+                  <div key={j.id} className="flex items-center justify-between rounded-[12px] border border-[#EDD9B5]/20 bg-[#081822] px-4 py-2 text-xs">
                     <span>
                       {j.direction.toUpperCase()} · {j.entity} ({j.rows_ok}/{j.rows_total} rows)
                     </span>
-                    <span className="font-mono text-[#C9A9AC]">{j.status}</span>
+                    <span className="font-mono text-[#9DB3BF]">{j.status}</span>
                   </div>
                 ))}
               </div>
@@ -1975,10 +1975,10 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 16. BILLING */}
           {section === 'billing' && (
-            <div className="space-y-5 rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+            <div className="space-y-5 rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
               <div>
                 <h2 className="font-display text-2xl font-extrabold">Subscription Plan & Entitlements</h2>
-                <p className="mt-1 text-xs text-[#C9A9AC]">
+                <p className="mt-1 text-xs text-[#9DB3BF]">
                   All feature gates and usage caps read directly from PostgreSQL <code className="font-mono">plans</code> and{' '}
                   <code className="font-mono">plan_entitlements</code>. Downgrading from Scale preserves custom{' '}
                   <code className="font-mono">layout_config</code> while safely reverting active passes to template mode.
@@ -1992,7 +1992,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     <div
                       key={pl.id}
                       className={`rounded-[16px] border-[1.5px] p-4 flex flex-col justify-between ${
-                        isCurrent ? 'border-[#FAF4F2] bg-[#8E1B24]' : 'border-[#6B1118] bg-[#0B0B0B]'
+                        isCurrent ? 'border-[#EDD9B5] bg-[#132F3F] text-[#F7F4EC]' : 'border-[#EDD9B5]/20 bg-[#081822] text-[#F7F4EC]'
                       }`}
                     >
                       <div>
@@ -2032,8 +2032,8 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                         }}
                         className={`mt-4 w-full rounded-full border-[1.5px] py-2 text-xs font-bold cursor-pointer ${
                           isCurrent
-                            ? 'border-[#FAF4F2] bg-[#0B0B0B] text-[#FAF4F2]'
-                            : 'border-[#FAF4F2] bg-[#FAF4F2] text-[#0B0B0B] hover:bg-[#8E1B24] hover:text-[#FAF4F2]'
+                            ? 'border-[#EDD9B5]/40 bg-[#081822] text-[#EDD9B5]'
+                            : 'border-[#EDD9B5] bg-[#EDD9B5] text-[#081822] hover:bg-[#F4E4C8]'
                         }`}
                       >
                         {isCurrent ? 'Current Plan' : `Switch to ${pl.name}`}
@@ -2047,21 +2047,21 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
           {/* 17. AUDIT LOG */}
           {section === 'audit' && (
-            <div className="rounded-[20px] border-[1.5px] border-[#8E1B24] bg-[#151011] p-6">
+            <div className="rounded-[20px] border-[1.5px] border-[#EDD9B5]/30 bg-[#102836] p-6">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#8E1B24]" />
+                <ShieldCheck className="h-5 w-5 text-[#EDD9B5]" />
                 <h2 className="font-display text-2xl font-extrabold">Immutable Audit Log</h2>
               </div>
-              <div className="mt-4 divide-y divide-[#6B1118]">
+              <div className="mt-4 divide-y divide-[#EDD9B5]/15">
                 {snap.audit_log.map((a) => (
                   <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
                     <div>
-                      <span className="rounded border border-[#8E1B24] bg-[#0B0B0B] px-2 py-0.5 font-mono text-[10px]">
+                      <span className="rounded border border-[#EDD9B5]/30 bg-[#081822] px-2 py-0.5 font-mono text-[10px]">
                         {a.action}
                       </span>
                       <span className="ml-2">{String(a.changes?.['summary'] || `${a.entity_type} #${a.entity_id || ''}`)}</span>
                     </div>
-                    <span className="font-mono text-[11px] text-[#C9A9AC]">{formatDateTime(a.created_at)}</span>
+                    <span className="font-mono text-[11px] text-[#9DB3BF]">{formatDateTime(a.created_at)}</span>
                   </div>
                 ))}
               </div>

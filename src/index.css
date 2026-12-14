@@ -2,25 +2,25 @@
 
 @layer base {
   :root {
-    --pm-black: #0B0B0B;
-    --pm-charcoal: #151011;
-    --pm-red: #8E1B24;
-    --pm-red-deep: #6B1118;
-    --pm-red-bright: #B8232E;
-    --pm-ivory: #FAF4F2;
-    --pm-rose-muted: #C9A9AC;
+    --pm-navy: #081822;
+    --pm-slate: #102836;
+    --pm-slate-elevated: #153547;
+    --pm-gold: #EDD9B5;
+    --pm-gold-deep: #C9AD7E;
+    --pm-ivory: #F7F4EC;
+    --pm-muted: #9DB3BF;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #0B0B0B;
-    color: #FAF4F2;
+    background-color: #081822;
+    color: #F7F4EC;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   code, pre, .font-mono {
@@ -33,22 +33,29 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #FAF4F2;
+    outline: 2px solid #EDD9B5;
     outline-offset: 2px;
   }
 }
 
-/* Flat hard-offset shadows & crisp 1.5px borders (no blur, no gradients) */
+/* Subtle architectural geometric line background matching midnight gold cards */
+.pm-geo-bg {
+  background-color: #081822;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23EDD9B5' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M-40 120 L560 40'/%3E%3Cpath d='M80 -20 L380 560'/%3E%3Cpath d='M480 -20 L140 540'/%3E%3Cpath d='M-30 390 L550 240'/%3E%3Ccircle cx='380' cy='180' r='160' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 520px 520px;
+}
+
+/* Refined slate elevation + hairline champagne framing */
 .pm-shadow-black {
-  box-shadow: 4px 4px 0px #0B0B0B;
+  box-shadow: 0 18px 42px rgba(2, 10, 16, 0.6);
 }
 
 .pm-shadow-red {
-  box-shadow: 4px 4px 0px #8E1B24;
+  box-shadow: 0 16px 38px rgba(4, 15, 22, 0.55), 0 0 0 1px rgba(237, 217, 181, 0.16);
 }
 
 .pm-shadow-ivory {
-  box-shadow: 4px 4px 0px #FAF4F2;
+  box-shadow: 0 14px 32px rgba(2, 10, 16, 0.45), 0 0 0 1px rgba(237, 217, 181, 0.25);
 }
 
 .pm-border-15 {
