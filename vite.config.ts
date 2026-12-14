@@ -111,11 +111,15 @@ export default defineConfig(() => {
             );
 
             fs.writeFileSync(indexHtmlPath, html, 'utf8');
+            fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8');
+            fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
             // Sync self-contained single-file bundle to docs/index.html so GitHub Pages / root exports work immediately
             const docsDir = path.resolve(__dirname, 'docs');
             fs.mkdirSync(docsDir, {recursive: true});
             fs.writeFileSync(path.join(docsDir, 'index.html'), html, 'utf8');
+            fs.writeFileSync(path.join(docsDir, '404.html'), html, 'utf8');
+            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '', 'utf8');
             for (const assetName of ['apple-touch-icon.png', 'icon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png', 'manifest.webmanifest']) {
               const srcFile = path.join(distDir, assetName);
               if (fs.existsSync(srcFile)) {

@@ -37,8 +37,23 @@
     <div id="root"></div>
     <script data-static-fallback>
       (function () {
+        function resolveDocsUrl() {
+          if (window.location.protocol === 'file:') {
+            return './docs/index.html' + window.location.search + window.location.hash;
+          }
+          var p = window.location.pathname || '/';
+          var base;
+          if (p.endsWith('/index.html')) {
+            base = p.slice(0, -10);
+          } else if (p.endsWith('/')) {
+            base = p;
+          } else {
+            base = p + '/';
+          }
+          return base + 'docs/index.html' + window.location.search + window.location.hash;
+        }
         function openStandalone() {
-          window.location.replace('./docs/index.html' + window.location.search + window.location.hash);
+          window.location.replace(resolveDocsUrl());
         }
         window.__openPassmarkStandalone = openStandalone;
         if (
